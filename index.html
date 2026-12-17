@@ -151,6 +151,12 @@ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradien
 @media(max-width:760px){.hero h1{max-width:none}.hero-b .lead,.hero-b .act{grid-column:1/-1}.hero-b .act{align-items:flex-start;margin-top:24px}.hero-b .row{justify-content:flex-start}.hero .wrap{justify-content:flex-end}}
 .fade{opacity:0;animation:fd 1s var(--e) forwards;animation-delay:var(--d,1.5s)}
 .quick .fade{--d:0s}
+/* first load of the home page: a slower, quieter welcome */
+.nav{animation:navin 1.6s var(--e) .2s both}
+@keyframes navin{from{opacity:0}}
+.hero:not(.quick) .fade{animation-duration:1.8s}
+.hero:not(.quick) .w>span{animation-duration:1.7s;animation-delay:calc(var(--i) * 120ms + var(--d,1.9s))}
+.hero:not(.quick) .roles .rl{animation-duration:1.3s;animation-delay:calc(var(--i) * 280ms + 3.8s)}
 @keyframes fd{to{opacity:1}}
 #xy{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font:500 12px "Space Grotesk",sans-serif;color:var(--acc);opacity:0;transition:opacity .3s;white-space:nowrap}
 
@@ -820,10 +826,10 @@ function home(){
  return `
  <section class="hero ${S.first&&!RM?'':'quick'}" id="s-hero">
   <div class="wrap">
-   <div class="hero-top fade" style="--d:.9s"><span class="lbl"><b>01/</b> Portfolio Moïse Obiang</span><span class="lbl">${l.introNote}</span></div>
+   <div class="hero-top fade" style="--d:1.2s"><span class="lbl"><b>01/</b> Portfolio Moïse Obiang</span><span class="lbl">${l.introNote}</span></div>
    <div><h1>${words(l.title)}</h1></div>
    <div>
-    <div class="hero-b fade" style="--d:1.6s">
+    <div class="hero-b fade" style="--d:3.2s">
      <p class="lead">${l.lead}</p>
      <div class="act">
       <div class="row"><button class="btn p" type="button" data-go="work">${l.cta1} ${IC.arrow}</button><button class="btn" type="button" data-go="contact">${l.cta2}</button></div>
@@ -1037,7 +1043,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#theme')){S.theme=S.theme==='dark'?'light':'dark';store.set('mo-theme',S.theme);chrome();return}
  const gb=e.target.closest('[data-gal]'); if(gb){const sc=gb.closest('.gal').querySelector('.sc');sc.scrollBy({left:+gb.dataset.gal*sc.clientWidth*.8,behavior:RM?'auto':'smooth'});return}
 });
-['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{S.skipIntro=true},{passive:true,once:true}));
+['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,()=>{S.skipIntro=true},{passive:true,once:true}));
 
 /* per-view bindings */
 function bind(){
@@ -1197,7 +1203,7 @@ if(window.THREE){try{
   lg.setAttribute('position',new THREE.BufferAttribute(ln,3));lg.setAttribute('aMono',new THREE.BufferAttribute(lm,3));lg.setAttribute('aNet',new THREE.BufferAttribute(ln,3));lg.setAttribute('aR',new THREE.BufferAttribute(lr,1));
   const pts=new THREE.Points(pg,pMat),lines=new THREE.LineSegments(lg,lMat);
   pts.frustumCulled=lines.frustumCulled=false; group.add(lines,pts);
-  introAt=performance.now()+1400; built=true;
+  introAt=performance.now()+3000; built=true;
  });
 
  /* the network reacts to the mouse, and to the finger on phones and tablets */
@@ -1210,21 +1216,22 @@ if(window.THREE){try{
  ['touchend','touchcancel'].forEach(ev=>addEventListener(ev,e=>{if(!e.touches.length){mOn=0;ms.x=ms.y=0}},{passive:true}));
  addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();U.uAspect.value=cam.aspect;mob=innerWidth<760});
 
- let morph=U.uMorph.value,alpha=1,gx=0,gy=0,glow=0,last=performance.now(),rx=0,ry=0;
+ let morph=U.uMorph.value,alpha=0,welcome=true,gx=0,gy=0,glow=0,last=performance.now(),rx=0,ry=0;
  const t0=performance.now();
  const loop=now=>{
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
   const home=S.route==='home',y=scrollY,vh=innerHeight;
-  const intro=home&&!S.skipIntro&&!S.reduced&&now<introAt;
-  const mt=intro?0:1;
-  morph+=(mt-morph)*(1-Math.pow(mt>morph?(S.skipIntro?.02:.35):.02,dt));
+  /* welcome: MO/ fades in, holds, then slowly opens into the network; scrolling hurries it along */
+  if(!home||S.skipIntro||S.reduced)welcome=false;
+  if(welcome){if(built){const p=Math.min(1,Math.max(0,(now-introAt)/3600));morph=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;if(p>=1)welcome=false}}
+  else morph+=(1-morph)*(1-Math.pow(S.skipIntro?.1:.35,dt));
   U.uMorph.value=built?morph:0;
   const vw=Math.tan(cam.fov*Math.PI/360)*cam.position.z*cam.aspect;
   gx=(1-morph)*(mob?0:vw*.42); gy=(1-morph)*(mob?1.5:.25);
   group.position.set(gx,gy,0);
   const gls=document.querySelector('.dss');let gIn=false;if(gls){const gr=gls.getBoundingClientRect();gIn=gr.top<vh*.85&&gr.bottom>vh*.15}
   const ta=!built?0:home?(y<vh*.7?1:.5):S.route==='contact'?.6:gIn?.8:.38;
-  alpha+=(ta-alpha)*(1-Math.pow(.05,dt));
+  alpha+=(ta-alpha)*(1-Math.pow(welcome?.4:.05,dt));
   U.uAlpha.value=alpha; U.uLine.value=alpha*Math.min(1,Math.max(0,(morph-.55)/.45));
   U.uSpread.value=1+Math.min(y/vh,3)*.07;
   const inC=S.route==='contact';
