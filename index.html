@@ -472,6 +472,7 @@ button.wr:hover h3{color:var(--acc)}
 footer{border-top:1px solid var(--line);background:var(--bg);transition:background-color .5s}
 .frow{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:28px 0 32px;font-size:14px;color:var(--mut)}
 .frow a{text-decoration:none}
+.fnav{display:flex;gap:24px}
 .frow a:hover{color:var(--acc)}
 
 @media(max-width:760px){
@@ -523,7 +524,7 @@ footer{border-top:1px solid var(--line);background:var(--bg);transition:backgrou
 
 <footer>
   <div class="wrap">
-    <div class="frow"><span>© 2026 Moïse OBIANG</span><a href="mailto:gheffreyobiang@gmail.com">gheffreyobiang@gmail.com</a><a href="https://www.linkedin.com/in/mo%C3%AFse-obiang-mba-462092227/" target="_blank" rel="noopener">LinkedIn ↗</a><span id="f-note">Prototype v2, contenus à valider</span></div>
+    <div class="frow"><span>© 2026 Moïse OBIANG</span><a href="mailto:gheffreyobiang@gmail.com">gheffreyobiang@gmail.com</a><a href="https://www.linkedin.com/in/mo%C3%AFse-obiang-mba-462092227/" target="_blank" rel="noopener">LinkedIn ↗</a><nav id="f-note" class="fnav" aria-label="Pied de page"></nav></div>
   </div>
 </footer>
 
@@ -575,8 +576,7 @@ fr:{work:"Projets",about:"À propos",contact:"Contact",themeL:"Passer en thème 
  wTitle:"Tous les projets",wSub:"J'interviens sur des dispositifs ludopédagogiques et numériques de toutes formes : jeux sérieux, formations immersives en 3D et plateformes web.",
  flt:[["all","Tous"],["ux","Produit et UX"],["game","Jeux et pédagogie"],["3d","3D et immersif"]],
  back:"Tous les projets",mCat:"Catégorie",mYear:"Année",mRole:"Rôle",mDur:"Durée",mPlace:"Lieu",mTools:"Outils",todo:"À compléter",
- drafts:"Afficher les sections à compléter (masquées sur le site final)",next:"Projet suivant",cover:"Couverture 16:9",desk:"Écran ordinateur 16:10",mob:"Écran mobile",gal:"Image",prev:"Image précédente",nxt:"Image suivante",zoom:"Agrandir l'image",m3:"Faites glisser pour faire pivoter",
- note:"Prototype v2, contenus à valider"},
+ drafts:"Afficher les sections à compléter (masquées sur le site final)",next:"Projet suivant",cover:"Couverture 16:9",desk:"Écran ordinateur 16:10",mob:"Écran mobile",gal:"Image",prev:"Image précédente",nxt:"Image suivante",zoom:"Agrandir l'image",m3:"Faites glisser pour faire pivoter"},
 en:{work:"Work",about:"About",contact:"Contact",themeL:"Switch to dark theme",themeD:"Switch to light theme",
  roles:"Product Designer · UX/UI Designer · Web Designer · Game Designer · Instructional Designer",
  title:"Designing meaningful digital experiences.",
@@ -603,8 +603,7 @@ en:{work:"Work",about:"About",contact:"Contact",themeL:"Switch to dark theme",th
  wTitle:"All work",wSub:"I work on game-based learning and digital products of every kind: serious games, immersive 3D training and web platforms.",
  flt:[["all","All"],["ux","Product & UX"],["game","Games & learning"],["3d","3D & immersive"]],
  back:"All work",mCat:"Category",mYear:"Year",mRole:"Role",mDur:"Duration",mPlace:"Location",mTools:"Tools",todo:"To be added",
- drafts:"Show sections still to write (hidden on the live site)",next:"Next project",cover:"Cover 16:9",desk:"Desktop screen 16:10",mob:"Mobile screen",gal:"Image",prev:"Previous image",nxt:"Next image",zoom:"Enlarge image",m3:"Drag to rotate",
- note:"Prototype v2, content to be reviewed"}
+ drafts:"Show sections still to write (hidden on the live site)",next:"Next project",cover:"Cover 16:9",desk:"Desktop screen 16:10",mob:"Mobile screen",gal:"Image",prev:"Previous image",nxt:"Next image",zoom:"Enlarge image",m3:"Drag to rotate"}
 };
 const EXP=[
  ["UX Research",{fr:"Comprendre les usages avant de dessiner : analyse du besoin, immersion, benchmark.",en:"Understanding people before drawing: needs analysis, immersion, benchmarking."}],
@@ -957,7 +956,7 @@ function study(id){
  <section class="cs-body"><div class="wrap"><div class="g12">
   <aside class="rail" aria-label="Sections">
    <ol>${secs.map(s=>`<li class="${s.draft?'d-item':''}"><button type="button" data-cs="cs-${s.k}"><span>${s.n}</span>${tr(ST[s.k])}</button></li>`).join('')}</ol>
-   <label><input type="checkbox" id="drafts" ${S.drafts?'checked':''}> ${l.drafts}</label>
+   ${secs.some(s=>s.draft)?`<label><input type="checkbox" id="drafts" ${S.drafts?'checked':''}> ${l.drafts}</label>`:''}
   </aside>
   <div class="cs-main">
    ${secs.map(s=>`<section class="cs-s ${s.draft?'is-draft':''}" id="cs-${s.k}">
@@ -997,7 +996,7 @@ function chrome(){
  menu(false);
  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
  const th=$('#theme');th.innerHTML=S.theme==='dark'?IC.sun:IC.moon;th.setAttribute('aria-label',S.theme==='dark'?l.themeD:l.themeL);
- $('#f-note').textContent=l.note;
+ $('#f-note').innerHTML=`<a href="#work" data-go="work">${l.work}</a><a href="#expertise" data-go="expertise">${l.expT}</a>`;
  document.documentElement.dataset.theme=S.theme;
  $('#prog').style.display=CS[S.route]?'block':'none';
 }
