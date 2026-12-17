@@ -1,0 +1,8 @@
+# copies et pages de test locales
+live.html
+t3d.html
+# système et outils
+.DS_Store
+Thumbs.db
+.vercel/
+node_modules/

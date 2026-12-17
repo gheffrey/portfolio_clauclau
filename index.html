@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moïse OBIANG, Product Designer &amp; Game Designer</title>
+<meta name="description" content="Moïse OBIANG, Product Designer, UX/UI Designer et Game Designer. Je transforme des problématiques complexes en expériences numériques intuitives, fonctionnelles et engageantes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moïse OBIANG, Product Designer &amp; Game Designer">
+<meta property="og:description" content="Je transforme des problématiques complexes en expériences numériques intuitives, fonctionnelles et engageantes.">
+<meta name="claude:search" content="Prototype bilingue de portfolio pour un product designer et game designer, avec un réseau 3D en traits fins qui forme le monogramme MO/ puis réagit à la souris. Pages séparées : accueil, projets filtrables, études de cas, expertises, à propos et contact, en thème clair ou sombre. Style portfolio de designer, grille technique et typographie XXL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#F5F3EE;--sf:#FFFFFF;--ink:#111111;--mut:#6E6E68;--line:#DCDAD4;--line2:#B8B8B2;--acc:#244BFF;--tint:#E9ECFF;color-scheme:light;
+--e:cubic-bezier(.16,1,.3,1);--dxl:clamp(34px,10.4vw,104px);--h1:clamp(30px,5.2vw,64px);--h2:clamp(26px,4vw,48px);--h3:clamp(21px,2.6vw,32px);--h4:clamp(18px,1.9vw,24px)}
+:root[data-theme=dark]{--bg:#111111;--sf:#1C1C1C;--ink:#F5F3EE;--mut:#B8B8B2;--line:#333333;--line2:#555555;--acc:#6B85FF;--tint:#1A2140;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .5s,color .5s}
+h1,h2,h3,h4,.d{overflow-wrap:break-word;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;line-height:1.04;letter-spacing:-.025em;margin:0}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.gridov{position:fixed;inset:0;z-index:1;pointer-events:none}
+.gridov div{max-width:1440px;height:100%;margin:0 auto;padding:0 clamp(24px,4.4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.gridov i{border-left:1px solid var(--line);opacity:.45}
+.gridov i:last-child{border-right:1px solid var(--line)}
+@media(min-width:761px) and (max-width:1024px){.gridov div{grid-template-columns:repeat(8,minmax(0,1fr))}.gridov i:nth-child(n+9){display:none}.gridov i:nth-child(8){border-right:1px solid var(--line)}}
+@media(max-width:760px){.gridov div{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}.gridov i:nth-child(n+5){display:none}.gridov i:nth-child(4){border-right:1px solid var(--line)}}
+main,header,footer{position:relative;z-index:2}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(24px,4.4vw,64px)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+@media(min-width:761px) and (max-width:1024px){.wr .ds{grid-column:7/13}.g12{grid-template-columns:repeat(8,minmax(0,1fr))}
+ body .c1{grid-column:1/6}body .c2{grid-column:6/9}body .c3{grid-column:4/9}body .c4{grid-column:5/9}
+ body .intro .big{grid-column:1/-1}body .intro .sm{grid-column:3/-1}
+ body .ab .pic{grid-column:1/4}body .ab .tx{grid-column:4/-1}
+ body .ct .det{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:24px 48px}body .ct form{grid-column:1/-1}
+ body .rail{display:none}body .cs-main{grid-column:1/-1}}
+@media(max-width:760px){.g12{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}.g12>*{grid-column:1/-1!important}.c2,.c4{margin-top:0!important}}
+.lbl{font:500 12px/1.3 "Space Grotesk",system-ui,sans-serif;letter-spacing:.01em;color:var(--mut)}
+.lbl b{color:var(--acc);font-weight:500}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color .5s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;background:none;border:0;cursor:pointer;padding:8px 0}
+.logo span{font:500 14px "Space Grotesk",sans-serif;letter-spacing:.04em}
+.mono{width:52px;height:20px;overflow:visible}
+.mono path,.mono circle{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square}
+.mono .sl{stroke:var(--acc)}
+.links{display:flex;gap:clamp(12px,2.4vw,32px);align-items:center}
+.links button{background:none;border:0;cursor:pointer;font:500 14px Inter,sans-serif;padding:10px 0;position:relative;min-height:44px}
+.links button::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--e)}
+.links button:hover::after,.links button[aria-current=true]::after{transform:scaleX(1);transform-origin:left}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:2px}
+.seg button{background:none;border:0;border-radius:99px;min-width:44px;min-height:44px;font:500 12px "Space Grotesk",sans-serif;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ib{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer}
+.ib svg{width:18px;height:18px}
+.links .opt{}
+#menu{display:none}
+@media(max-width:760px){.links{display:none}.logo span{display:none}#menu{display:grid}}
+#mnu{position:fixed;left:0;right:0;top:64px;bottom:0;z-index:29;background:var(--bg);padding:24px clamp(24px,4.4vw,64px);display:flex;flex-direction:column;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .4s var(--e),transform .4s var(--e)}
+#mnu.on{opacity:1;transform:none;pointer-events:auto}
+#mnu button{background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:500 clamp(34px,10vw,56px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.03em;padding:14px 0;cursor:pointer;display:flex;gap:14px;align-items:baseline}
+#mnu button span{font:500 12px "Space Grotesk",sans-serif;color:var(--acc)}
+.lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.lk button{position:relative;overflow:hidden;text-align:left;background:var(--sf);border:1px solid var(--line);padding:clamp(24px,3vw,40px);min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;cursor:pointer;transition:border-color .6s,background-color .5s,opacity .9s var(--e),transform .9s var(--e)}
+.lk button+button{transition-delay:0s,0s,.15s,.15s}
+.lk button::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.lk button.act::before{animation:lkline 2.4s var(--e)}
+@keyframes lkline{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+.lkv{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.lk-mq .mq{display:flex;width:max-content;animation:mq 34s linear infinite}
+.lk-mq span{font:500 clamp(15px,1.5vw,19px)/1.6 "Space Grotesk",sans-serif;letter-spacing:-.01em;color:var(--mut);white-space:nowrap;padding-right:22px;transition:color .6s}
+.lk-mq span::after{content:"/";margin-left:22px;color:var(--acc)}
+.lk button.act .lk-mq span,.lk button:hover .lk-mq span{color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lk-fx{height:58px;-webkit-mask-image:none;mask-image:none}
+.lk-fx .fx{position:absolute;left:0;right:0;top:0;display:flex;align-items:baseline;gap:12px;opacity:0;animation:fxc 9s var(--e) infinite both;animation-delay:calc(var(--i) * 3s)}
+.lk-fx b{font:500 clamp(30px,3.2vw,44px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;color:var(--acc)}
+.lk-fx span{font-size:14px;line-height:1.3;color:var(--mut);max-width:32ch}
+@keyframes fxc{0%{opacity:0;transform:translateY(70%)}7%,28%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-70%)}}
+.lk h3{font-size:var(--h1);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;transition:color .4s}
+.lk h3 svg{width:.6em;height:.6em;flex:none;transition:transform .5s var(--e)}
+.lk p{color:var(--mut);margin-top:12px;max-width:38ch}
+.lk button:hover,.lk button.act{border-color:var(--acc)}.lk button:hover h3,.lk button.act h3{color:var(--acc)}.lk button:hover h3 svg,.lk button.act h3 svg{transform:translate(6px,-6px)}
+@media(max-width:760px){.lk{grid-template-columns:minmax(0,1fr)}.lk button{min-height:220px}.lk button+button{transition-delay:0s}}
+.cta{border-top:1px solid var(--ink);padding:clamp(72px,9vw,128px) 0 clamp(96px,11vw,160px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.cta p{font:500 var(--dxl)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;max-width:11ch}
+.cta p span{color:var(--acc)}
+.pg-top{padding-top:0}
+
+/* shared */
+.sec{padding:clamp(96px,12vw,168px) 0}
+.sec.end{padding-bottom:clamp(72px,8vw,112px)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:clamp(36px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;border:1px solid var(--ink);background:none;font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--e)}
+.btn:hover svg{transform:translate(3px,-3px)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.p:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:not(.p):hover{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:none;color:var(--ink)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.rv.in{opacity:1;transform:none}
+.ph{position:relative;background:var(--sf);border:1px solid var(--line);overflow:hidden;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;transition:background-color .5s}
+.ph::before,.ph::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--acc)}
+.ph::before{left:10px;top:10px;border-right:0;border-bottom:0}
+.ph::after{right:10px;bottom:10px;border-left:0;border-top:0}
+.ph .n{position:absolute;inset:0;display:grid;place-items:center;font:500 clamp(56px,9vw,140px)/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;color:var(--line2)}
+.ph .t{position:absolute;left:16px;bottom:14px;max-width:calc(100% - 32px);background:var(--bg);border:1px solid var(--line);padding:3px 8px;font:500 12px "Space Grotesk",sans-serif;color:var(--mut)}
+
+/* hero */
+.hero{min-height:100svh;padding:112px 0 40px;display:flex}
+.hero .wrap{display:flex;flex-direction:column;justify-content:space-between;width:100%;gap:40px}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero h1{font-size:var(--dxl);max-width:10.5ch}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block;transform:translateY(105%);animation:up 1.1s var(--e) forwards;animation-delay:calc(var(--i) * 55ms + var(--d,1.05s))}
+.quick .w>span,.ph-head .w>span,.cs-cover .w>span{--d:.05s}
+@keyframes up{to{transform:none}}
+.hero-b{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;border-top:1px solid var(--line);padding-top:22px}
+.hero-b .lead{grid-column:1/6;font-size:18px;max-width:44ch}
+.hero-b .act{grid-column:7/13;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.hero-b .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.av{display:inline-flex;align-items:center;gap:10px;font:500 14px Inter,sans-serif;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 10px;background:var(--bg)}
+.av i{width:8px;height:8px;border-radius:50%;background:#1F9D55;box-shadow:0 0 0 0 rgba(31,157,85,.5);animation:pl 2.2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 8px rgba(31,157,85,0)}100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}}
+.roles{color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;row-gap:4px}
+.roles .rl{opacity:0;transform:translateY(8px);animation:rli .9s var(--e) forwards;animation-delay:calc(var(--i) * 220ms + 1.9s);transition:color .6s}
+.quick .roles .rl{animation-delay:calc(var(--i) * 140ms)}
+@keyframes rli{to{opacity:1;transform:none}}
+.roles .rl+.rl::before{content:"·";margin:0 10px;color:var(--line2)}
+.roles .rl>span{background:linear-gradient(var(--acc),var(--acc)) left bottom/0 1px no-repeat;padding-bottom:2px;transition:background-size .8s var(--e)}
+.roles .rl.on{color:var(--ink)}
+.roles .rl.on>span{background-size:100% 1px}
+@media(max-width:760px){.hero h1{max-width:none}.hero-b .lead,.hero-b .act{grid-column:1/-1}.hero-b .act{align-items:flex-start;margin-top:24px}.hero-b .row{justify-content:flex-start}.hero .wrap{justify-content:flex-end}}
+.fade{opacity:0;animation:fd 1s var(--e) forwards;animation-delay:var(--d,1.5s)}
+.quick .fade{--d:0s}
+@keyframes fd{to{opacity:1}}
+#xy{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font:500 12px "Space Grotesk",sans-serif;color:var(--acc);opacity:0;transition:opacity .3s;white-space:nowrap}
+
+/* selected work */
+.works{row-gap:clamp(48px,6vw,96px);align-items:start}
+.card{text-decoration:none;display:block;cursor:pointer;background:none;border:0;padding:0;text-align:left;width:100%}
+.card .ph{aspect-ratio:16/11;transition:transform .8s var(--e)}
+.card:hover .ph{transform:scale(.985)}
+.card .meta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline;margin-top:16px}
+.card h3{font-size:var(--h3)}
+.card h3 span{background:linear-gradient(var(--acc),var(--acc)) left bottom/0 1px no-repeat;transition:background-size .5s var(--e)}
+.card:hover h3 span{background-size:100% 1px}
+.card p{grid-column:2/-1;color:var(--mut);font-size:15px;margin-top:-6px}
+.tag{font:500 12px "Space Grotesk",sans-serif;padding:4px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.on{border-color:var(--acc);color:var(--acc)}
+.s2h{font-size:var(--h1);max-width:18ch;margin-bottom:clamp(32px,4vw,56px)}
+.c1{grid-column:1/8}.c2{grid-column:9/13;margin-top:clamp(48px,7vw,112px)}.c3{grid-column:5/12}.c4{grid-column:7/13;margin-top:clamp(32px,4vw,64px)}
+.c2 .ph,.c3 .ph{aspect-ratio:4/5}
+.more{display:flex;justify-content:flex-end;margin-top:clamp(48px,6vw,80px)}
+
+/* intro */
+.intro .big{grid-column:4/13;font:500 var(--h1)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.intro .big em{font-style:normal;color:var(--acc)}
+.intro .sm{grid-column:7/12;margin-top:40px;font-size:18px;color:var(--mut)}
+.intro .note{grid-column:1/4;grid-row:1}
+
+/* expertise */
+.xl{border-top:1px solid var(--line)}
+.xr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .5s var(--e)}
+.xr .k{grid-column:1/2}
+.xr h3{grid-column:2/7;font-size:var(--h3)}
+.xr p{grid-column:7/12;color:var(--mut)}
+.xr:hover{padding-left:12px}
+.xr:hover h3{color:var(--acc)}
+@media(max-width:760px){.xr{grid-template-columns:auto minmax(0,1fr);column-gap:16px}.xr .k{grid-column:1}.xr h3,.xr p{grid-column:2}.xr p{margin-top:8px}}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.proc::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line2)}
+.st{position:relative;padding-top:44px}
+.st::before{content:"";position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);transition:background-color .4s}
+.st:hover::before{background:var(--acc);border-color:var(--acc)}
+.st h3{font-size:var(--h2);margin:6px 0 14px}
+.st p{color:var(--mut);max-width:30ch}
+@media(max-width:760px){.proc{grid-template-columns:minmax(0,1fr)}.proc::before{left:6px;right:auto;top:0;bottom:0;width:1px;height:auto}.st{padding:0 0 0 36px}.st::before{top:6px}}
+
+/* about */
+.ab .pic{grid-column:1/6}
+.ab .pic .ph{aspect-ratio:4/5}
+.portrait{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:var(--sf)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:filter 1s var(--e),transform 1.4s var(--e)}
+.portrait:hover img{filter:grayscale(0) contrast(1);transform:scale(1.03)}
+.portrait::before,.portrait::after{content:"";position:absolute;z-index:1;width:18px;height:18px;border:1px solid var(--acc);pointer-events:none}
+.portrait::before{left:10px;top:10px;border-right:0;border-bottom:0}
+.portrait::after{right:10px;bottom:10px;border-left:0;border-top:0}
+.ab .tx{grid-column:7/13;display:flex;flex-direction:column;gap:20px}
+.ab .tx h2{font-size:var(--h2);margin-bottom:8px}
+.ab .tx p{font-size:17px;color:var(--ink);max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:12px}
+.facts div{padding:20px 16px 18px 0}
+.facts div+div{border-left:1px solid var(--line);padding-left:16px}
+.facts b{display:block;font:500 clamp(30px,3.6vw,48px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.facts span{font-size:14px;color:var(--mut)}
+.edu{margin-top:12px}
+.edu ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.edu li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.edu li>.lbl{padding-top:4px}
+.edu b{display:block;font:500 18px/1.3 "Space Grotesk",sans-serif;letter-spacing:-.01em;margin-bottom:4px}
+.edu li div span{display:block;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.edu li{grid-template-columns:minmax(0,1fr)}.edu li>.lbl{padding-top:0}}
+.draft{border:1px dashed var(--line2);padding:16px 18px;color:var(--mut);font-size:15px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.draft b{color:var(--acc);font:500 12px "Space Grotesk",sans-serif;display:block;margin-bottom:4px}
+
+/* contact */
+.ct .phrase{font:500 var(--h1)/1.06 "Space Grotesk",sans-serif;letter-spacing:-.03em;max-width:17ch}
+.ct .phrase span{display:inline-block;opacity:.08;transform:translateY(12px);transition:opacity 1.2s var(--e),transform 1.2s var(--e)}
+.ct .phrase.in span{opacity:1;transform:none;transition-delay:calc(var(--i) * 90ms)}
+.ct .phrase span.hl{color:var(--acc)}
+.ct .g12{margin-top:clamp(48px,6vw,88px);row-gap:40px}
+.ct .det{grid-column:1/5;display:flex;flex-direction:column;gap:22px}
+.ct .det a{text-decoration:none;font:500 var(--h4) "Space Grotesk",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ct .det a:hover{color:var(--acc)}
+.ct form{grid-column:6/13;background:var(--sf);border:1px solid var(--line);padding:clamp(20px,3vw,36px);display:grid;gap:18px;opacity:0;transform:translateY(24px);transition:opacity 1s var(--e) .2s,transform 1s var(--e) .2s,background-color .5s}
+.ct form.in{opacity:1;transform:none}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.fh .mono{width:84px;height:32px}
+.fh .mono path,.fh .mono circle{stroke-dasharray:1;stroke-dashoffset:var(--o,1);transition:stroke-dashoffset .8s var(--e),stroke .4s}
+.fh .bg path,.fh .bg circle{stroke:var(--line);stroke-dashoffset:0}
+.done .fh .mono:not(.bg) path,.done .fh .mono:not(.bg) circle{stroke:var(--acc)}
+.fm{position:relative;width:84px;height:32px}
+.fm svg{position:absolute;inset:0}
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;background:var(--acc);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .6s var(--e)}
+.fl{display:grid;gap:6px}
+.fl label{font:500 13px Inter,sans-serif;display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between}
+.fl label span{color:var(--acc);opacity:0;transition:opacity .3s}
+.fl.ok label span{opacity:1}
+.fl input,.fl textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px 14px;min-height:48px;transition:border-color .3s,background-color .5s}
+.fl textarea{min-height:120px;resize:vertical}
+.fl input::placeholder{color:var(--mut);opacity:.7}
+.fl input:focus,.fl textarea:focus{outline:none;border-color:var(--ink)}
+.fl.ok input,.fl.ok textarea{border-color:var(--acc)}
+.fl.bad input,.fl.bad textarea,.fl.bad .chips{border-color:#C8321E;box-shadow:0 0 0 1px #C8321E}
+.chips{display:flex;gap:8px;flex-wrap:wrap;border-radius:4px}
+.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:500 14px Inter,sans-serif;transition:all .3s}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.fmsg{font-size:14px;color:var(--mut);min-height:1.6em}
+.done .fmsg{color:var(--ink);border-left:2px solid var(--acc);padding-left:12px}
+@media(max-width:760px){.ct form,.ct .det{grid-column:1/-1}}
+
+/* work page */
+.ph-head{padding:140px 0 40px}
+.ph-head h1{font-size:var(--dxl);max-width:12ch}
+.ph-head p{margin-top:24px;font-size:18px;color:var(--mut);max-width:52ch}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin:40px 0 24px}
+.flt button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:500 14px Inter,sans-serif}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wl{border-top:1px solid var(--ink)}
+.wr{isolation:isolate;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;width:100%;text-align:left;padding:22px 0;border:0;border-bottom:1px solid var(--line);background:none;position:relative}
+.wr .k{grid-column:1/2}
+.wr h3{grid-column:2/7;font-size:var(--h3)}
+.wr .ds{grid-column:7/13;color:var(--mut);font-size:15px}
+button.wr{cursor:pointer}
+button.wr::before{content:"";position:absolute;inset:0;background:var(--tint);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--e);z-index:-1}
+button.wr:hover::before{transform:scaleY(1)}
+button.wr:hover h3{color:var(--acc)}
+.wr.hide{display:none}
+@media(max-width:760px){.wr{grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:4px}.wr .k{grid-column:1;grid-row:1}.wr h3{grid-column:2}.wr .ds{grid-column:2;grid-row:2}}
+
+/* case study */
+#prog{position:fixed;top:64px;left:0;right:0;height:2px;z-index:31;background:transparent;pointer-events:none}
+#prog i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.cs-cover{padding:128px 0 0}
+.back{background:none;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;font:500 14px Inter,sans-serif;padding:10px 0;min-height:44px}
+.back svg{width:16px;height:16px}
+.cs-cover .num{font:500 14px "Space Grotesk",sans-serif;color:var(--acc);margin-top:32px;display:block}
+.cs-cover h1{font-size:var(--dxl);margin:12px 0 24px;max-width:14ch}
+.cs-cover .sd{font-size:clamp(18px,1.6vw,22px);max-width:46ch}
+.mg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:48px}
+.mg div{padding:14px 16px 18px 0;border-bottom:1px solid var(--line)}
+.mg div+div{padding-left:16px;border-left:1px solid var(--line)}
+.mg b{display:block;font-weight:500;font-size:15px;margin-top:6px}
+.mg .td b{color:var(--mut);font-style:italic;font-weight:400}
+@media(max-width:900px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}.mg div:nth-child(odd){border-left:0;padding-left:0}.mg div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}}
+.cs-cover .ph{aspect-ratio:16/9;margin-top:48px}
+.cs-body{padding:clamp(72px,9vw,128px) 0}
+.cs-body .g12{align-items:start}
+.rail{grid-column:1/4;position:sticky;top:96px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail button{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:7px 0;font:500 14px Inter,sans-serif;color:var(--mut);transition:color .3s}
+.rail button span{font:500 12px "Space Grotesk",sans-serif;min-width:22px;padding-top:2px}
+.rail button[aria-current=true]{color:var(--ink)}
+.rail button[aria-current=true] span{color:var(--acc)}
+.rail label{display:flex;gap:10px;align-items:flex-start;margin-top:28px;font-size:13px;color:var(--mut);cursor:pointer;line-height:1.4}
+.rail input{width:18px;height:18px;accent-color:var(--acc);margin:0;flex:none}
+.cs-main{grid-column:4/13;display:grid;gap:clamp(72px,9vw,128px)}
+@media(max-width:1000px){.rail{display:none}.cs-main{grid-column:1/-1}}
+.cs-s{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:24px;scroll-margin-top:96px}
+.cs-s .hd{grid-column:1/-1;display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:32px}
+.cs-s .hd h2{font-size:var(--h2)}
+.cs-s .hd .lbl{min-width:28px}
+.cs-s .ct2{grid-column:1/8;display:grid;gap:18px;font-size:18px}
+.ct2 a{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:3px}
+.ct2 a[target=_blank]::after{content:"\00a0↗";font-size:.8em}
+.cs-s ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cs-s li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.cs-s li::before{content:"";width:10px;height:1px;background:var(--acc);margin-top:15px}
+.cs-s.is-draft .ct2{font-size:16px}
+.hide-drafts .is-draft,.hide-drafts .rail .d-item{display:none}
+@media(max-width:760px){.cs-s{grid-template-columns:minmax(0,1fr)}.cs-s .ct2{grid-column:1/-1}.mock{grid-template-columns:minmax(0,1fr)}.mock .ph:last-child{width:min(240px,60%);justify-self:center}.cs-s .ct2{font-size:17px}}
+.mock{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:end}
+.mock .ph:first-child{aspect-ratio:16/10}
+.mock .ph:last-child{aspect-ratio:9/19}
+.gal{grid-column:1/-1;margin-top:32px}
+.gal .sc{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gal .sc>*{flex:0 0 min(78%,520px);scroll-snap-align:start;aspect-ratio:4/3}
+.gal .gb{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.fig{margin:0;display:grid;gap:10px;align-content:start;min-width:0}
+.fig .zoom{display:block;position:relative;width:100%;padding:0;border:1px solid var(--line);background:var(--sf);overflow:hidden;cursor:zoom-in;transition:border-color .4s}
+.fig img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:filter 1s var(--e),transform 1.2s var(--e)}
+.fig .zoom:hover{border-color:var(--line2)}
+.fig .zoom:hover img,.fig .zoom:focus-visible img{filter:grayscale(0) contrast(1);transform:scale(1.02)}
+.fig.ct img{object-fit:contain}
+.fig.dk .zoom{background:#0e0e10;transition:border-color .4s,background-color 1s var(--e)}
+.fig.dk .zoom:hover,.fig.dk .zoom:focus-visible{background:#020c2a}
+.fig.sm{width:min(100%,720px)}
+.fig.xs{width:min(100%,480px)}
+.fig figcaption{max-width:60ch}
+.mx{grid-column:1/-1;display:grid;gap:24px;margin-top:32px}
+.mx-duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.m3d{position:relative;aspect-ratio:1/1;border:1px solid var(--line);background:var(--sf);overflow:hidden;cursor:grab;touch-action:pan-y;outline-offset:3px}
+.m3d.on{cursor:grabbing}
+.m3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;filter:grayscale(1) contrast(1.06);transition:filter 1s var(--e)}
+.m3d:hover canvas,.m3d:focus-visible canvas,.m3d.on canvas{filter:grayscale(0) contrast(1)}
+.m3p{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:grayscale(1) contrast(1.06);transition:opacity .6s var(--e)}
+.m3d.ready .m3p{opacity:0}
+.m3d.failed canvas,.m3d.failed .m3h{display:none}
+.m3d.failed{cursor:default}
+.m3h{position:absolute;left:16px;bottom:14px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 32px);background:var(--bg);border:1px solid var(--line);padding:3px 8px;font:500 12px "Space Grotesk",sans-serif;color:var(--mut);pointer-events:none}
+.m3h svg{width:14px;height:14px;flex:none}
+.m3g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.m3g .big{grid-column:span 2;grid-row:span 2;grid-template-rows:minmax(0,1fr) auto;align-content:stretch}
+.m3g .big .m3d{aspect-ratio:auto;min-height:0;height:100%}
+@media(min-width:761px) and (max-width:1199px){.m3g{grid-template-columns:repeat(2,minmax(0,1fr))}.m3g .big{grid-row:auto}.m3g .big .m3d{aspect-ratio:4/3;height:auto}.m3g>.fig:last-child{grid-column:1/-1}.m3g>.fig:last-child .m3d{aspect-ratio:2/1}}
+@media(max-width:760px){.m3g{grid-template-columns:minmax(0,1fr)}.m3g .big{grid-column:auto;grid-row:auto}.m3g .big .m3d{aspect-ratio:1/1;height:auto}.m3g .fig:not(.big) .m3d{aspect-ratio:4/3}}
+
+.mx-board{grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:end}
+.fig.vid .vbox{position:relative;width:100%;border:1px solid var(--line);background:var(--sf);overflow:hidden;transition:border-color .4s}
+.fig.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-select:none;filter:grayscale(1) contrast(1.06);transition:filter 1s var(--e)}
+.fig.vid .vbox:hover{border-color:var(--line2)}
+.fig.vid .vbox:hover video{filter:grayscale(0) contrast(1)}
+.fig.vid video::-webkit-media-controls,.fig.vid video::-webkit-media-controls-enclosure{display:none!important}
+.dss{--g-t:var(--ink);--g-m:var(--mut);--g-l:color-mix(in srgb,var(--ink) 14%,transparent);--ok:#0E8A6E;--wa:#A86B00;--er:#C8321E;--hi:rgba(255,255,255,.75);position:relative;isolation:isolate;overflow:hidden;grid-column:1/-1;margin-top:32px;background:color-mix(in srgb,var(--sf) 34%,transparent);color:var(--g-t);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:28px;-webkit-backdrop-filter:blur(5px) saturate(1.9) brightness(1.04);backdrop-filter:blur(5px) saturate(1.9) brightness(1.04);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 color-mix(in srgb,var(--ink) 6%,transparent),inset 0 0 0 1px rgba(255,255,255,.22),0 30px 70px -30px rgba(0,0,0,.28);padding:clamp(20px,4vw,48px);display:grid;gap:clamp(28px,3.4vw,44px);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.4}
+.lg .dss{backdrop-filter:url(#dss-lens) blur(4px) saturate(1.9) brightness(1.04)}
+:root[data-theme=dark] .dss{--ok:#2ECC9A;--wa:#F2B84B;--er:#FF6B6E;--hi:rgba(255,255,255,.16);background:color-mix(in srgb,var(--sf) 40%,transparent);border-color:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px rgba(255,255,255,.05),0 30px 70px -30px rgba(0,0,0,.7)}
+.dss::before,.dss::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit}
+.dss::before{background:radial-gradient(120% 70% at 12% -10%,rgba(255,255,255,.38),transparent 55%),radial-gradient(90% 60% at 100% 110%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 60%)}
+:root[data-theme=dark] .dss::before{background:radial-gradient(120% 70% at 12% -10%,rgba(255,255,255,.08),transparent 55%),radial-gradient(90% 60% at 100% 110%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%)}
+.dss::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.28),transparent 65%);opacity:0;transition:opacity .6s var(--e)}
+:root[data-theme=dark] .dss::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.07),transparent 65%)}
+.dss:hover::after{opacity:1}
+.dss-hd{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--g-m)}
+.dss-hd i{width:36px;height:3px;border-radius:2px;background:#00D1FF}
+.dss h4{font:600 11px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--g-m);margin:0 0 14px}
+.dss-pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.dss-sw i{display:block;aspect-ratio:1/1;border-radius:12px;border:1px solid var(--g-l);box-shadow:0 8px 20px -12px rgba(0,0,0,.4)}
+.dss-sw b{display:block;margin-top:10px;font-weight:600;font-size:14px}
+.dss-sw span{display:block;font-size:12px;color:var(--g-m)}
+.dss-sw code{display:block;margin-top:3px;font:11px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--g-m);overflow-wrap:break-word}
+.dss-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,3.4vw,48px)}
+.dss-ty{display:grid;gap:10px}
+.dss-ty div{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:baseline;gap:12px;border-top:1px solid var(--g-l);padding-top:10px}
+.dss-ty small{font-size:11px;line-height:1.35;color:var(--g-m)}
+.dss-ty p{margin:0;line-height:1.15;overflow-wrap:anywhere}
+.dss-ui{display:grid;gap:22px;align-content:start}
+.dss-bt{display:flex;flex-wrap:wrap;gap:10px}
+.dss-bt span{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;font-weight:600;font-size:14px}
+.dss-bt .p{background:#2F6BFF;color:#fff}
+.dss-bt .s{border:1.5px solid #00D1FF;color:var(--g-t)}
+.dss-bt .n{background:#29466D;color:#F8FAFC}
+.dss-lb{display:block;font-size:12px;font-weight:500;color:var(--g-m);margin-bottom:6px}
+.dss-in{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:12px;background:#0E2A5B;border:1.5px solid #00D1FF;box-shadow:0 0 0 3px rgba(0,209,255,.18);color:#CBD5E1;font-size:14px}
+.dss-in svg{width:18px;height:18px;flex:none;color:#00D1FF}
+.dss-st{display:flex;flex-wrap:wrap;gap:8px}
+.dss-st span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid currentColor}
+.dss-st svg{width:14px;height:14px}
+.dss-sp{display:grid;gap:8px}
+.dss-sp div{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:12px;font-size:12px;color:var(--g-m)}
+.dss-sp i{display:block;height:8px;border-radius:4px;background:#2F6BFF}
+.dss.od,.dss.od h4{font-family:Inter,system-ui,sans-serif}
+.dss.od{--ok:#0E8F7A;--wa:#9A6400;--er:#C23F4B}
+:root[data-theme=dark] .dss.od{--ok:#2ED3B4;--wa:#F2B84B;--er:#FF7A84}
+.dss.od .dss-hd i{background:#17C7A8}
+.dss-sw small{display:block;margin-top:5px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g-m)}
+.dss-sw small.doc{color:var(--ok)}
+.dss.od .dss-sp i{background:#17C7A8}
+.dss.od .dss-rd i{background:#E9E8E8;border-color:#17C7A8}
+:root[data-theme=dark] .dss.od .dss-rd i{background:#173548}
+.dss-lft{display:grid;gap:clamp(24px,3vw,36px);align-content:start}
+.dss-tab{background:#132F42;color:#F2F6F7;border-radius:16px;padding:18px;display:grid;gap:8px;box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+.dss-tab .k{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7FE3D1}
+.dss-tab .h{font-size:18px;font-weight:600;margin-bottom:4px}
+.dss-tab .tb{height:5px;border-radius:3px;background:#2B4A5E;overflow:hidden;margin-bottom:4px}
+.dss-tab .tb i{display:block;height:100%;width:56%;background:#17C7A8}
+.dss-tab .s{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;font-size:13px}
+.dss-tab .s.v{background:#1E6658}.dss-tab .s.c{background:#285878}.dss-tab .s.n{background:#24404F;color:#B9C7CE}
+.dss-tab .s span{font-size:11px;opacity:.8}
+.dss-tab .s em{font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.9}
+.dss-tab .go{justify-self:start;margin-top:4px;background:#17C7A8;color:#0B2230;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.dss-fp{border:1px solid var(--g-l);border-radius:14px;overflow:hidden}
+.dss-fp .h{background:#173548;color:#fff;padding:10px 14px;font-size:13px;font-weight:600}
+.dss-fp .h small{display:block;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7FE3D1;margin-bottom:2px}
+.dss-fp .r{padding:9px 14px;border-top:1px solid var(--g-l);font-size:13px}
+.dss-fp .r small{display:block;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g-m);margin-bottom:2px}
+.dss-fp .r.al{box-shadow:inset 3px 0 0 var(--er)}
+.dss-fp .r.al b{font-weight:600;color:var(--er)}
+.dss-st .ring{width:14px;height:14px;border-radius:50%;border:2.5px solid currentColor;box-sizing:border-box}
+
+.dss-rd{display:flex;gap:18px;flex-wrap:wrap}
+.dss-rd div{display:grid;justify-items:center;gap:8px;font-size:12px;color:var(--g-m)}
+.dss-rd i{width:64px;height:64px;background:#0E2A5B;border:1.5px solid #00D1FF}
+@media(max-width:760px){.dss-pal{grid-template-columns:repeat(3,minmax(0,1fr))}.dss-row{grid-template-columns:minmax(0,1fr)}.dss-ty div{grid-template-columns:76px minmax(0,1fr)}.dss-sp div{grid-template-columns:96px minmax(0,1fr)}}
+.gal .sc>.fig{flex:0 0 min(86%,640px);aspect-ratio:auto}
+.ph.has-img{background-image:none}
+.ph.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:filter 1s var(--e)}
+.ph.has-img:hover img,.card:hover .ph.has-img img,.card:focus-visible .ph.has-img img{filter:grayscale(0) contrast(1)}
+.ph.has-img::before,.ph.has-img::after,.ph.has-img .t{z-index:1}
+.hide-drafts .cs-s .draft{display:none}
+.flow{grid-column:1/-1;margin:32px 0 0;display:grid;gap:12px}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr) auto minmax(0,1fr);align-items:stretch;border:1px solid var(--line);background:var(--sf);padding:clamp(16px,2.4vw,32px);gap:0 14px}
+.fl-n{border:1px solid var(--line);background:var(--bg);padding:18px 18px 20px;display:grid;align-content:start;gap:8px}
+.fl-n b{font:500 clamp(18px,1.6vw,22px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.fl-n p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}
+.fl-n.core{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.fl-n.core .lbl{color:var(--acc)}
+.fl-a{display:grid;justify-items:center;align-content:center;gap:6px;color:var(--acc);min-width:64px}
+.fl-a svg{width:28px;height:28px}
+.fl-a2 svg{transform:scaleX(-1)}
+.fl.fw .fl-a2 svg{transform:none}
+.fl-a .lbl{color:var(--acc)}
+.fl-bar{margin:0;border:1px dashed var(--line2);padding:12px 16px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.fl{grid-template-columns:minmax(0,1fr);gap:6px}.fl-a{grid-auto-flow:column;justify-content:center;gap:10px;min-height:44px}.fl-a svg{transform:rotate(90deg)}.fl-a2 svg{transform:rotate(-90deg)}.fl.fw .fl-a2 svg{transform:rotate(90deg)}}
+.fig>.ph{width:100%}
+.lb{border:0;padding:0;margin:0;background:none;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;display:none;place-items:center;cursor:zoom-out;overflow:hidden}
+.lb[open]{display:grid}
+.lb::backdrop{background:rgba(12,12,12,.92)}
+.lb img{max-width:94vw;max-height:88vh;max-height:88dvh;width:auto;height:auto;object-fit:contain;display:block;background:#fff}
+.lbx{position:fixed;top:16px;right:16px;color:#fff;border-color:rgba(255,255,255,.45);font-size:22px;line-height:1}
+@media(max-width:760px){.mx-duo,.mx-board{grid-template-columns:minmax(0,1fr)}.mx-board .fig:last-child{width:min(300px,72%);justify-self:center}.gal .sc>.fig{flex-basis:88%}}
+.next{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--ink);background:none;cursor:pointer;padding:28px 0 clamp(80px,10vw,140px)}
+.next .lbl{display:block;margin-bottom:16px}
+.next h2{font-size:var(--dxl);display:flex;align-items:center;gap:.25em;transition:color .4s}
+.next svg{width:.6em;height:.6em;flex:none;transition:transform .6s var(--e)}
+.next:hover h2{color:var(--acc)}
+.next:hover svg{transform:translateX(12px)}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--bg);transition:background-color .5s}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:28px 0 32px;font-size:14px;color:var(--mut)}
+.frow a{text-decoration:none}
+.frow a:hover{color:var(--acc)}
+
+@media(max-width:760px){
+ .nav .wrap{gap:8px}.tools{gap:6px}
+ .hero{padding:96px 0 32px}.hero .wrap{gap:28px}.hero-b .lead{font-size:17px}
+ .hero-b .row .btn{flex:1 1 auto;justify-content:center}
+ .sec{padding:80px 0}.sh{margin-bottom:32px}
+ .ph-head{padding:112px 0 24px}.ph-head p,.cs-cover .sd{font-size:17px}
+ .cs-cover{padding-top:96px}.mg{margin-top:32px}
+ .ct form{padding:20px}.fh{align-items:flex-start}.fm,.fh .mono{width:60px;height:24px;flex:none}
+ .lk button{padding:24px}
+ .cta{align-items:flex-start}
+ .facts div{padding-right:8px}.facts div+div{padding-left:10px}
+ .frow{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(max-width:360px){.seg button{min-width:40px}.wrap{padding:0 18px}.gridov div{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv,.ct form{opacity:1;transform:none}.ct .phrase span{opacity:1;transform:none}.w>span{transform:none}.fade{opacity:1}.lk-mq .mq,.lk-fx .fx,.lk button.act::before{animation:none!important}.lk-mq .mq{flex-wrap:wrap;width:auto}.lk-fx{height:auto}.lk-fx .fx{position:static;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="gridov" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="xy" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="dss-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="prog" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <div class="wrap">
+    <button class="logo" type="button" data-go="home" aria-label="MO/ accueil">
+      <svg class="mono" viewBox="0 0 52 20" aria-hidden="true"><path d="M1.5 19V1.5L9 13 16.5 1.5V19"/><circle cx="29" cy="10.25" r="8.5"/><path class="sl" d="M41 19 50.5 1.5"/></svg>
+      <span>MOÏSE OBIANG</span>
+    </button>
+    <nav class="links" aria-label="Navigation">
+      <button type="button" data-go="work" id="n-work">Projets</button>
+      <button type="button" data-go="expertise" id="n-exp">Expertises</button>
+      <button type="button" data-go="about" id="n-about">À propos</button>
+      <button type="button" data-go="contact" id="n-contact">Contact</button>
+    </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
+      <button class="ib" type="button" id="theme" aria-label="Changer de thème"></button>
+      <button class="ib" type="button" id="menu" aria-expanded="false" aria-controls="mnu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="mnu" aria-hidden="true"></div>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow"><span>© 2026 Moïse OBIANG</span><a href="mailto:gheffreyobiang@gmail.com">gheffreyobiang@gmail.com</a><a href="https://www.linkedin.com/in/mo%C3%AFse-obiang-mba-462092227/" target="_blank" rel="noopener">LinkedIn ↗</a><span id="f-note">Prototype v2, contenus à valider</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chromium/.test(b.brand)))document.documentElement.classList.add('lg');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const S=window.MO={lang:'fr',theme:'light',route:'home',progress:0,reduced:RM,skipIntro:false,drafts:true,first:true};
+S.lang=store.get('mo-lang')||((navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en');
+S.theme=document.documentElement.dataset.theme==='dark'?'dark':(store.get('mo-theme')||'light');
+
+const IC={
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+ right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>'
+};
+const MONO=(cls='')=>`<svg class="mono ${cls}" viewBox="0 0 52 20" aria-hidden="true"><path pathLength="1" d="M1.5 19V1.5L9 13 16.5 1.5V19"/><circle pathLength="1" cx="29" cy="10.25" r="8.5"/><path pathLength="1" class="sl" d="M41 19 50.5 1.5"/></svg>`;
+
+/* ---------- copy ---------- */
+const T={
+fr:{work:"Projets",about:"À propos",contact:"Contact",themeL:"Passer en thème sombre",themeD:"Passer en thème clair",
+ roles:"Product Designer · UX/UI Designer · Web designer · Game designer · Concepteur pédagogique",
+ title:"Concevoir des expériences numériques qui ont du sens.",
+ lead:"Je transforme des problématiques complexes en expériences numériques intuitives, fonctionnelles et engageantes.",
+ avail:"Ouvert à un CDI",cta1:"Explorer mes projets",cta2:"Me contacter",
+ s2:"Quelques projets",s2h:"Chaque problème a sa façon d'être résolu.",all:"Voir les 4 projets",cs:"Étude de cas",soon:"Bientôt",
+ vis:"Visuel à venir",s3:"Introduction",
+ intro1:"Une bonne expérience numérique ne se remarque pas : <em>elle se comprend.</em>",
+ intro2:"Que je conçoive un jeu sérieux, une application ou un site, je pars du même endroit : le besoin réel des personnes qui vont l'utiliser. Le design, la technologie et le jeu sont mes trois façons d'y répondre.",
+ introNote:"Design, Technology, Experience",
+ s4:"Expertises",s4h:"Neuf savoir-faire, une seule démarche.",s5:"Process",s5h:"De la question à la solution livrée.",
+ s6:"À propos",s6h:"Entre le jeu, le produit et le web.",
+ bio:["Jeune diplômé d’un master en gamification, je conçois des expériences et solutions digitales centrées sur les besoins des utilisateurs.","Design systems, applications web, jeux ou modules interactifs, j’interviens de la réflexion à la conception, en passant par le prototypage et l’évolution de ces solutions.","Product Designer au profil pluridisciplinaire, je serais ravi de vous en dire plus sur mon parcours. Bienvenue sur mon portfolio !"],
+ facts:[["4","projets depuis 2023"],["9","expertises, de l'UX au game design"],["3","métiers : produit, jeu, web"]],
+ portrait:"Portrait",portraitAlt:"Portrait de Moïse Obiang, souriant, qui fait un signe de paix devant un mur d'emojis",path:"Parcours",pathTodo:"Expériences professionnelles et dates clés.",eduT:"Formation",
+ edu:[["sept. 2023 → sept. 2025","Master 2 Audiovisuel, Médias Interactifs Numériques, Jeux","Institut National Universitaire Champollion, Albi","Spécialité : Gamification, Apprentissages, iMmersion et ingEnierie de conception"],["sept. 2021 → juin 2023","Licence Informatique","Institut National Universitaire Champollion, Albi","Double licence décentralisée ISM – INUC"],["sept. 2020 → juin 2023","Licence Informatique Appliquée à la Gestion d'Entreprises","Institut Supérieur de Management, Dakar, Sénégal","Spécialité : Génie Logiciel, Réseaux et Systèmes"]],cv:"CV à venir",
+ expT:"Expertises",expH:"Ce que je fais, et comment je le fais.",expSub:"Une approche pluridisciplinaire, du besoin des utilisateurs au produit livré.",
+ lkExpD:"Neuf savoir-faire et une méthode en quatre temps.",lkAboutD:"Mon parcours, entre le jeu, le produit et le web.",lkLbl:"En savoir plus",
+ ctaQ:"Un projet en tête <span>?</span>",nextPage:"Page suivante",home:"Accueil",
+ s7:"Contact",phrase:"Vous avez un projet en tête ? Créons ensemble quelque chose qui a du sens.",phraseHl:["sens."],
+ mail:"E-mail",tel:"Téléphone",li:"LinkedIn",
+ fName:"Votre nom",fMail:"Votre e-mail",fSubj:"Objet du message",fSubjP:"Ex. : Proposition de poste de Product Designer",fMsg:"Votre message",fMsgH:"20 caractères minimum",send:"Envoyer",step:"Étape",of:"sur",
+ fOk:"Votre messagerie s'ouvre avec le message prêt à partir. Si rien ne s'ouvre, écrivez-moi à gheffreyobiang@gmail.com.",fBad:"Il manque encore quelques informations, signalées en rouge.",fHint:"Chaque champ rempli dessine un peu plus le monogramme.",
+ wTitle:"Tous les projets",wSub:"J'interviens sur des dispositifs ludopédagogiques et numériques de toutes formes : jeux sérieux, formations immersives en 3D et plateformes web.",
+ flt:[["all","Tous"],["ux","Produit et UX"],["game","Jeux et pédagogie"],["3d","3D et immersif"]],
+ back:"Tous les projets",mCat:"Catégorie",mYear:"Année",mRole:"Rôle",mDur:"Durée",mPlace:"Lieu",mTools:"Outils",todo:"À compléter",
+ drafts:"Afficher les sections à compléter (masquées sur le site final)",next:"Projet suivant",cover:"Couverture 16:9",desk:"Écran ordinateur 16:10",mob:"Écran mobile",gal:"Image",prev:"Image précédente",nxt:"Image suivante",zoom:"Agrandir l'image",m3:"Faites glisser pour faire pivoter",
+ note:"Prototype v2, contenus à valider"},
+en:{work:"Work",about:"About",contact:"Contact",themeL:"Switch to dark theme",themeD:"Switch to light theme",
+ roles:"Product Designer · UX/UI Designer · Web Designer · Game Designer · Instructional Designer",
+ title:"Designing meaningful digital experiences.",
+ lead:"I turn complex problems into intuitive, functional and engaging digital experiences.",
+ avail:"Open to full-time roles",cta1:"Explore my work",cta2:"Contact me",
+ s2:"A few projects",s2h:"Every problem has its own way of being solved.",all:"See all 4 projects",cs:"Case study",soon:"Coming soon",
+ vis:"Visual coming soon",s3:"Introduction",
+ intro1:"Good digital experiences don't get noticed. <em>They get understood.</em>",
+ intro2:"Whether I design a serious game, an app or a website, I start from the same place: the real needs of the people who will use it. Design, technology and play are my three ways to answer them.",
+ introNote:"Design, Technology, Experience",
+ s4:"Expertise",s4h:"Nine skills, one approach.",s5:"Process",s5h:"From the question to the shipped solution.",
+ s6:"About",s6h:"Between games, product and the web.",
+ bio:["A recent graduate with a master’s degree in gamification, I design digital experiences and solutions centred on users’ needs.","Design systems, web apps, games or interactive modules: I work from the initial thinking to the design, through prototyping and the evolution of these solutions.","A Product Designer with a multidisciplinary profile, I’d be glad to tell you more about my background. Welcome to my portfolio!"],
+ facts:[["4","projects since 2023"],["9","skills, from UX to game design"],["3","crafts: product, games, web"]],
+ portrait:"Portrait",portraitAlt:"Portrait of Moïse Obiang smiling and making a peace sign in front of an emoji wall",path:"Background",pathTodo:"Work experience and key dates.",eduT:"Education",
+ edu:[["Sept 2023 → Sept 2025","Master's degree (M2) in Audiovisual, Interactive Digital Media and Games","Institut National Universitaire Champollion, Albi","Specialisation: Gamification, Learning, Immersion and Design Engineering"],["Sept 2021 → June 2023","Bachelor's degree in Computer Science","Institut National Universitaire Champollion, Albi","Joint off-site degree, ISM – INUC"],["Sept 2020 → June 2023","Bachelor's degree in Computer Science Applied to Business Management","Institut Supérieur de Management, Dakar, Senegal","Specialisation: Software Engineering, Networks and Systems"]],cv:"Resume coming soon",
+ expT:"Expertise",expH:"What I do, and how I do it.",expSub:"A multidisciplinary approach, from users' needs to the shipped product.",
+ lkExpD:"Nine skills and a four-step method.",lkAboutD:"My background, between games, product and the web.",lkLbl:"Learn more",
+ ctaQ:"Got a project in mind<span>?</span>",nextPage:"Next page",home:"Home",
+ s7:"Contact",phrase:"Have a project in mind? Let's create something meaningful together.",phraseHl:["meaningful"],
+ mail:"Email",tel:"Phone",li:"LinkedIn",
+ fName:"Your name",fMail:"Your email",fSubj:"Subject",fSubjP:"E.g. Product Designer role",fMsg:"Your message",fMsgH:"20 characters minimum",send:"Send",step:"Step",of:"of",
+ fOk:"Your email app opens with the message ready to send. If nothing opens, write to gheffreyobiang@gmail.com.",fBad:"A few details are still missing, marked in red.",fHint:"Each field you fill draws a little more of the monogram.",
+ wTitle:"All work",wSub:"I work on game-based learning and digital products of every kind: serious games, immersive 3D training and web platforms.",
+ flt:[["all","All"],["ux","Product & UX"],["game","Games & learning"],["3d","3D & immersive"]],
+ back:"All work",mCat:"Category",mYear:"Year",mRole:"Role",mDur:"Duration",mPlace:"Location",mTools:"Tools",todo:"To be added",
+ drafts:"Show sections still to write (hidden on the live site)",next:"Next project",cover:"Cover 16:9",desk:"Desktop screen 16:10",mob:"Mobile screen",gal:"Image",prev:"Previous image",nxt:"Next image",zoom:"Enlarge image",m3:"Drag to rotate",
+ note:"Prototype v2, content to be reviewed"}
+};
+const EXP=[
+ ["UX Research",{fr:"Comprendre les usages avant de dessiner : analyse du besoin, immersion, benchmark.",en:"Understanding people before drawing: needs analysis, immersion, benchmarking."}],
+ ["Design Thinking",{fr:"Faire émerger des solutions avec les utilisateurs et les équipes, par des ateliers d'idéation et de co-conception.",en:"Shaping solutions with users and teams through ideation and co-design workshops."}],
+ ["Product Design",{fr:"Recentrer un cahier des charges sur l'essentiel et le traduire en produit.",en:"Refocusing a brief on what matters and turning it into a product."}],
+ ["UX/UI Design",{fr:"Parcours nominaux et secondaires, maquettes et interfaces sur Figma et Axure.",en:"Main and secondary flows, wireframes and interfaces in Figma and Axure."}],
+ ["Design Systems",{fr:"Des fondations et des composants qui gardent un produit cohérent.",en:"Foundations and components that keep a product consistent."}],
+ ["Game Design",{fr:"Mécaniques, niveaux et gamification au service d'un objectif.",en:"Mechanics, levels and gamification that serve a goal."}],
+ ["Instructional Design",{fr:"Définir des objectifs pédagogiques et construire des parcours d'apprentissage qui les servent.",en:"Defining learning objectives and building learning paths that serve them."}],
+ ["Prototyping",{fr:"Prototyper tôt, tester souvent : Figma, Construct 3, Unity.",en:"Prototype early, test often: Figma, Construct 3, Unity."}],
+ ["Creative Technology",{fr:"React, Unity, Blender et Shopify pour donner vie aux idées.",en:"React, Unity, Blender and Shopify to bring ideas to life."}]
+];
+const PROC=[
+ ["Discover",{fr:"Analyser la demande, les utilisateurs et l'existant.",en:"Analyse the request, the users and what already exists."}],
+ ["Define",{fr:"Recadrer le cahier des charges, fixer le périmètre et les objectifs.",en:"Reframe the brief, set the scope and the goals."}],
+ ["Design",{fr:"Parcours, maquettes, prototypes et mécaniques de jeu.",en:"Flows, wireframes, prototypes and game mechanics."}],
+ ["Deliver",{fr:"Tester avec les utilisateurs, itérer, livrer et former les équipes.",en:"Test with users, iterate, ship and train the teams."}]
+];
+const P=[
+ {id:"foncier-fute",n:"001",t:"Foncier futé",c:"game",y:"2025",f:1,d:{fr:"Jeu sérieux, game design",en:"Serious game, game design"},s:{fr:"Un jeu de plateau sérieux sur la sobriété foncière.",en:"A serious board game about land sobriety."}},
+ {id:"odon",n:"002",t:"ODON",c:"3d",y:"2025",f:1,d:{fr:"Jeu sérieux en VR, game design",en:"VR serious game, game design"},s:{fr:"Un jeu sérieux en réalité virtuelle pour s'entraîner à la pose de la digue dentaire.",en:"A virtual reality serious game to practise rubber dam placement in dentistry."}},
+ {id:"fabchat",n:"003",t:"FabChat",c:"ux",y:"2024–25",d:{fr:"Plateforme web collaborative, UX/UI",en:"Collaborative web platform, UX/UI"},s:{fr:"Une plateforme collaborative, inspirée de Stack Overflow, pour capitaliser le savoir des FabLabs.",en:"A Stack Overflow-inspired platform to capture and share FabLab know-how."}},
+ {id:"teleco",n:"004",t:"Téléco'Com",c:"game",y:"2023",d:{fr:"Jeu sérieux multijoueur, level design",en:"Multiplayer serious game, level design"},s:{fr:"Un jeu sérieux multijoueur pour sensibiliser les salariés d'Orange à la transition écologique.",en:"A multiplayer serious game raising Orange employees' awareness of the ecological transition."}}
+];
+const ST={outcome:{fr:"Résultats",en:"Results"},overview:{fr:"Vue d'ensemble",en:"Overview"},goals:{fr:"Objectifs de conception",en:"Design goals"},concept:{fr:"Concept et architecture",en:"Concept and architecture"},contribution:{fr:"Ma contribution",en:"My contribution"},challenge:{fr:"Le défi",en:"The challenge"},pedagogy:{fr:"Objectifs pédagogiques",en:"Learning objectives"},research:{fr:"Recherche",en:"Research & discovery"},mechanics:{fr:"Mécaniques et règles",en:"Mechanics and rules"},ia:{fr:"Architecture de l'information",en:"Information architecture"},exploration:{fr:"Exploration",en:"Design exploration"},tests:{fr:"Tests utilisateurs",en:"User testing"},system:{fr:"Design system",en:"Design system"},final:{fr:"Expérience finale",en:"Final experience"},results:{fr:"Résultats et enseignements",en:"Results & learnings"},level:{fr:"Level design",en:"Level design"}};
+const FF='img/ff/',im=(f,w,h,fr,en,o)=>Object.assign({src:FF+f+'.jpg',w,h,alt:{fr,en},cap:{fr,en}},o||{}),fcim=(f,w,h,fr,en,o)=>im(f,w,h,fr,en,Object.assign({src:'img/fc/'+f+'.jpg'},o||{})),odim=(f,w,h,fr,en,o)=>im(f,w,h,fr,en,Object.assign({src:'img/od/'+f+'.jpg'},o||{})),tcim=(f,w,h,fr,en,o)=>im(f,w,h,fr,en,Object.assign({src:'img/tc/'+f+'.jpg'},o||{}));
+const CS={
+"foncier-fute":{next:"odon",
+ cat:{fr:"Jeu sérieux de plateau",en:"Serious board game"},year:"2025",role:{fr:"Lead Game Designer",en:"Lead Game Designer"},dur:{fr:"6 mois, février à juillet 2025",en:"6 months, February to July 2025"},place:"Toulouse",tools:"Canva, Blender, React, VS Code, ChatGPT, Claude",
+ cover:{src:FF+'cover-ia.jpg',w:1536,h:1024,alt:{fr:"Mise en scène illustrative de Foncier futé : le plateau, les livrets, les cartes, les pions et l'app compagnon sur un ordinateur portable",en:"Illustrative staging of Foncier futé: the board, booklets, cards, tokens and the companion app on a laptop"},note:{fr:"Illustration générée par IA",en:"AI-generated illustration"}},
+ sd:{fr:"Concevoir un jeu sérieux pour rendre la sobriété foncière concrète et accessible aux acteurs de l'aménagement.",en:"Designing a serious game that makes land sobriety tangible and accessible to the people who shape our towns."},
+ sec:[
+  ["overview",{fr:["L'objectif Zéro Artificialisation Nette (ZAN) demande aux territoires de freiner la consommation de nouveaux sols. Les collectivités doivent repenser leur façon d'aménager, et les petites communes aux moyens limités peinent à trouver des stratégies adaptées.","J'ai conçu Foncier futé pendant un stage de six mois pour l'Union régionale des CAUE d'Occitanie, qui cherchait un support d'atelier ludopédagogique durable et réutilisable. Chaque joueur y incarne un acteur de l'habitat et prend des décisions d'aménagement pour construire une ville plus responsable, en composant avec le foncier existant, les ressources disponibles et les effets de ses choix sur le territoire.","Le résultat est un prototype fonctionnel : un jeu de plateau collaboratif, accompagné d'une app qui évalue chaque tour."],en:["The Net Zero Land Take goal (ZAN) asks French territories to slow down the consumption of new land. Local authorities have to rethink how they plan, and small towns with limited means struggle to find suitable strategies.","I designed Foncier futé during a six-month internship for the regional union of the CAUE of Occitania, which wanted a lasting, reusable game-based workshop tool. Each player takes on the role of a housing stakeholder and makes planning decisions to build a more responsible town, working with existing land, available resources and the effects of their choices on the territory.","The outcome is a working prototype: a collaborative board game, paired with an app that scores every turn."]}],
+  ["challenge",{fr:["Comment rendre les principes du ZAN compréhensibles et concrets pour des élus et des professionnels aux profils et aux niveaux d'expertise très variés ?","Le sujet est réglementaire et territorial, les publics sont très différents, et les ateliers de sensibilisation classiques ne rendaient pas toujours les arbitrages concrets ni mémorables.","- Public : élus, techniciens des collectivités, urbanistes, architectes et paysagistes, de 30 à 65 ans","- Contraintes : six mois, un budget limité et une équipe resserrée","- Mon rôle : Lead Game Designer, avec le développement web et la gestion du projet"],en:["How do you make the principles of ZAN understandable and concrete for elected officials and professionals with very different backgrounds and levels of expertise?","The subject is regulatory and territorial, the audiences are very different, and traditional awareness workshops did not always make the trade-offs concrete or memorable.","- Audience: elected officials, local government staff, urban planners, architects and landscape architects, aged 30 to 65","- Constraints: six months, a limited budget and a small team","- My role: Lead Game Designer, also in charge of web development and project management"]}],
+  ["pedagogy",{fr:["J'ai restructuré les objectifs stratégiques et pédagogiques du projet pour définir ce que chaque joueur doit comprendre et retenir à la fin d'une partie. Cinq objectifs en sont ressortis :","- Transformer des notions complexes de sobriété foncière en décisions tangibles","- Faire expérimenter les conséquences des choix d'aménagement sur un territoire","- Montrer qu'on peut répondre aux besoins de développement sur le foncier déjà urbanisé : rénover, densifier, requalifier, renaturer","- Créer un support d'atelier réutilisable par les animateurs","- Favoriser la discussion, la prise de recul et l'apprentissage par l'expérimentation"],en:["I restructured the project's strategic and learning objectives to define what each player should understand and remember after a game. Five objectives came out of it:","- Turn complex land sobriety concepts into tangible decisions","- Let players experience the consequences of planning choices on a territory","- Show that development needs can be met on land that is already urbanised: renovate, densify, redevelop, renaturalise","- Create a workshop tool that facilitators can reuse","- Encourage discussion, critical distance and learning by doing"]}],
+  ["research",{fr:["J'ai suivi une démarche de design thinking, en mode agile : immersion dans les enjeux de l'aménagement, ressources documentaires et échanges avec des professionnels du secteur. J'ai rencontré plus d'une dizaine de personnes du monde de l'aménagement, architectes, paysagistes concepteurs, élus et conseillers, et la conception s'est faite avec elles.","J'ai analysé six jeux et outils existants : PlayZan, 2Tonnes, Cityzan, UrbanSim, Modèle Notre Territoire et LittoPart. Trois constats ont orienté la conception :","- PlayZan traite bien le non-étalement, de façon mathématique, mais pas la mutualisation, la mixité ni la qualité des aménagements. Foncier futé ajoute ces dimensions.","- 2Tonnes se joue sur un seul quartier. Foncier futé ouvre tout un territoire communal et reprend l'idée de deux monnaies, avec les Z et les ETP.","- Cityzan a inspiré les jauges, la carte en grille et l'alternance d'actions collectives et individuelles.","Le jeu se place ainsi entre PlayZan et 2Tonnes."],en:["I followed a design thinking approach, working in an agile way: immersion in planning issues, documentary research and conversations with professionals from the field. I met more than ten people from the planning world, architects, landscape designers, elected officials and advisers, and the design was shaped with them.","I analysed six existing games and tools: PlayZan, 2Tonnes, Cityzan, UrbanSim, Modèle Notre Territoire and LittoPart. Three findings guided the design:","- PlayZan handles urban sprawl well, in a mathematical way, but not shared use, mixed use or the quality of developments. Foncier futé adds these dimensions.","- 2Tonnes is played on a single neighbourhood. Foncier futé opens up a whole municipal territory and keeps the idea of two currencies, with Z and FTEs.","- Cityzan inspired the gauges, the grid map and the mix of collective and individual actions.","This places the game between PlayZan and 2Tonnes."]}],
+  ["mechanics",{fr:["Une partie réunit au moins six joueurs en trois binômes, élus, accompagnateurs et bureau d'études, autour d'un animateur. Le jeu est collaboratif : toute la table travaille à réaliser un projet politique et un à trois souhaits d'habitants par tour, sans laisser les jauges de bien-être, de biodiversité et d'artificialisation tomber dans le rouge.","Chaque tour suit la même boucle : analyser le territoire, choisir les compétences, réaliser les opérations d'aménagement, saisir les décisions dans l'app, puis lire les indicateurs et ajuster la stratégie.","- Le foncier est occupé, vacant, vétuste ou fortement vétuste","- Huit opérations : construire, densifier, démolir, rénover, requalifier, mutualiser, végétaliser, renaturer","- Des choix de mobilité : transports en commun, cheminements piétons, covoiturage","- Deux ressources : les Z, le budget du territoire, et les ETP, la capacité à agir en régie","- Des aléas et des événements bousculent la partie entre deux tours"],en:["A game brings together at least six players in three pairs, elected officials, advisers and a design office, around a facilitator. The game is collaborative: the whole table works to deliver a political project and one to three residents' wishes per turn, without letting the well-being, biodiversity and land take gauges drop into the red.","Every turn follows the same loop: analyse the territory, choose skills, carry out planning operations, enter the decisions in the app, then read the indicators and adjust the strategy.","- Land is occupied, vacant, run-down or severely run-down","- Eight operations: build, densify, demolish, renovate, redevelop, share, green, renaturalise","- Mobility choices: public transport, footpaths, car-sharing","- Two resources: Z, the territory's budget, and FTEs, the capacity to act in-house","- Hazards and events shake up the game between turns"]},null,null,[
+   {lay:'full',items:[im('boucle',1920,1200,"La boucle d'un tour, redessinée d'après le GDD","The loop of a turn, redrawn from the GDD")]},
+   {lay:'gal',items:[im('projets',1600,900,"Les deux projets politiques et leurs objectifs par tour","The two political projects and their goals per turn"),im('fiche-elus',1600,900,"La fiche mémo des élus","The elected officials' reminder sheet"),im('oeuvriers',1600,900,"Les Oeuvriers, une banque de compétences choisies à chaque tour","The Oeuvriers, a pool of skills chosen every turn"),im('aleas',1600,900,"Les cartes aléas","Hazard cards"),im('evenements',1600,900,"Les cartes événements","Event cards"),im('souhaits',1600,900,"Le verso des souhaits d'habitants : gains, pertes, exécution","Back of the residents' wish cards: gains, losses, execution")]},
+   {lay:'duo',items:[im('pions',1000,1413,"Le système de pions et leurs coûts","The token system and its costs",{fit:'ct'}),im('densification',1000,1413,"Toutes les densifications possibles, jusqu'à R+4","Every possible densification, up to four upper floors",{fit:'ct'})]}
+  ]],
+  ["exploration",{fr:["L'idée de départ était un jeu en 3D. Je l'ai écartée : le public d'élus est plutôt âgé, et la connexion reste défaillante dans certaines communes reculées d'Occitanie. J'ai donc choisi un plateau physique, et gardé le numérique pour l'évaluation.","Au stade du prototype, la représentation reste volontairement sobre, entre flat design, cartographie simplifiée et infographie ludique : des couleurs franches, lisibles de 30 à 65 ans, et des dégradés pour exprimer la densité des logements."],en:["The original idea was a 3D game. I set it aside: the elected officials were mostly older, and the internet connection is unreliable in some remote towns of Occitania. So I chose a physical board and kept digital for scoring.","At prototype stage, the visuals stay deliberately simple, between flat design, simplified mapping and playful infographics: bold colours that read well from 30 to 65, and gradients to express housing density."]},null,null,[
+   {lay:'full',items:[im('moodboard',1600,1167,"Moodboard : références, cartographie et codes couleur","Moodboard: references, mapping and colour codes")]}
+  ]],
+  ["tests",{fr:["Le jeu a été maquetté, prototypé et testé avec des élus, des architectes, des paysagistes et des professionnels de l'aménagement, au cours d'au moins six sessions : environ une par mois, et davantage quand plusieurs ajustements s'enchaînaient. Chaque session a fait évoluer le prototype.","Au début, l'évaluation des tours se faisait sur papier et prenait énormément de temps. Elle est passée dans une app compagnon, que j'ai développée en React. D'autres changements ont suivi :","- Une évaluation entre joueurs mieux cadrée, alors qu'elle était un peu anarchique lors des premiers tours","- Moins d'informations à gérer, optimisées au fil des tests","- Une prise en main simplifiée, pour mieux tenir le temps de la partie"],en:["The game was mocked up, prototyped and tested with elected officials, architects, landscape architects and planning professionals over at least six sessions: about one a month, and more when several adjustments followed one another. Each session moved the prototype forward.","At first, each turn was scored on paper, which took a huge amount of time. Scoring moved into a companion app that I built in React. Other changes followed:","- A more structured evaluation between players, which was a bit chaotic in the first turns","- Less information to handle, streamlined from one test to the next","- A simpler onboarding, to keep the game on time"]},null,null,[
+   {lay:'full',items:[im('atelier-1',901,668,"Une session de test du prototype, en atelier","A prototype test session, in a workshop",{fit:'sm'})]},
+   {lay:'duo',items:[im('atelier-2',902,677,"Le prototype papier en cours de partie : plateaux, cartes et fiches","The paper prototype mid-game: boards, cards and sheets"),im('atelier-3',853,636,"Des calculs faits à la main pendant une partie","Calculations done by hand during a game")]},
+   {lay:'duo',items:[im('questionnaire',1000,1250,"Le questionnaire de fin de tour dans l'app compagnon","The end-of-turn questionnaire in the companion app"),im('resume',1000,1250,"Le résumé du tour et l'analyse des triplets","The turn summary and the triplet analysis")]}
+  ]],
+  ["final",{fr:["Le prototype réunit le plateau du territoire, les cartes, les pions, les livrets de règles et de projet, les fiches d'action et des fiches mémo par rôle. Les pions, les livrets et les autres supports ont été imprimés en A3 et en A4. L'animateur projette son guide pour rythmer la partie.","L'app compagnon peut fonctionner hors ligne. Elle met à jour les trois jauges après chaque tour, signale les seuils critiques et termine sur une synthèse de la partie, avec un badge collectif et un résumé en PDF."],en:["The prototype brings together the territory board, cards, tokens, rule and project booklets, action sheets and a reminder sheet for each role. Tokens, booklets and other materials were printed in A3 and A4. The facilitator projects their guide to pace the game.","The companion app can work offline. It updates the three gauges after each turn, flags critical thresholds and ends with a summary of the game, a collective badge and a PDF report."]},null,null,[
+   {lay:'board',items:[im('plateau',1600,1000,"Le plateau du territoire","The territory board"),im('detail',700,1400,"Détail : parcelles, pions et états du foncier","Detail: plots, tokens and land states")]},
+   {lay:'full',items:[im('jauges',1400,792,"Les trois jauges de l'app, avec une alerte sous le seuil de 20. Valeurs de démonstration","The app's three gauges, with an alert below the threshold of 20. Demo values",{fit:'sm'})]}
+  ]],
+  ["results",{fr:["Le projet a abouti à un prototype fonctionnel, pensé pour tester les mécaniques et soutenir des ateliers de sensibilisation. Ce n'est pas un jeu édité ni diffusé : la suite est entre les mains du commanditaire.","Les joueurs l'ont trouvé facile à prendre en main, avec une difficulté qui augmente au fil de la partie. Une piste est remontée pendant le projet : intégrer à l'app le calcul financier de la fiche d'action, encore très éprouvant à la main.","Ce projet m'a appris à traduire un sujet réglementaire complexe en un système de décisions, de ressources et de conséquences, à relier game design, UX, pédagogie et logique numérique, et à travailler avec des experts métier."],en:["The project led to a working prototype, designed to test the mechanics and support awareness workshops. It is not a published or distributed game: what comes next is up to the client.","Players found it easy to pick up, with a difficulty that rises as the game goes on. One idea came up during the project: moving the action sheet's budget calculation into the app, as it is still very demanding by hand.","This project taught me to turn a complex regulatory subject into a system of decisions, resources and consequences, to connect game design, UX, learning design and digital logic, and to work with subject-matter experts."]}]
+ ]},
+"odon":{next:"fabchat",
+ cat:{fr:"Jeu sérieux en réalité virtuelle",en:"Virtual reality serious game"},year:"2025",role:{fr:"Level Designer · Modélisateur 3D",en:"Level Designer · 3D Artist"},durL:{fr:"Cadre",en:"Context"},dur:{fr:"Projet tutoré de master",en:"Master's tutored project"},place:"Albi",tools:"Unity 6, XR Interaction Toolkit, Blender",
+ cover:{src:'img/od/cover-ia.jpg',w:1536,h:1024,pos:'6% 50%',alt:{fr:"Illustration d'ODON : un casque de réalité virtuelle et sa manette dans un cabinet dentaire, entourés de panneaux holographiques",en:"ODON illustration: a virtual reality headset and controller in a dental practice, surrounded by holographic panels"},note:{fr:"Illustration générée par IA",en:"AI-generated illustration"}},
+ sd:{fr:"Faire répéter la pose de la digue dentaire, étape par étape, dans un cabinet virtuel.",en:"Letting dentistry students rehearse rubber dam placement, step by step, in a virtual dental practice."},
+ sec:[
+  ["overview",{fr:["ODON, diminutif d'odontologie, est un jeu sérieux en réalité virtuelle pour les étudiants en chirurgie dentaire. L'étudiant y incarne un dentiste dans son cabinet : il accueille un patient, étudie sa fiche de suivi, s'équipe, puis réalise la pose de la digue, un geste qui isole une dent avant un soin.","Le jeu est né d'un projet tutoré du Master AMINJ de l'INU Champollion, pour la faculté de chirurgie dentaire et le CHU de Toulouse. Il s'inscrit dans le projet ODON, qui vise à créer un centre de ressources pédagogiques numérique et santé pour les enseignants et les étudiants.","- Public : étudiants de deuxième année d'odontologie, en pré-clinique","- Plateforme : casques de réalité virtuelle, avec une diffusion visée sur la plateforme d'apprentissage en ligne de la faculté","- Livrable : une preuve de concept jouable, développée avec Unity","- Équipe : cinq étudiants, deux game et level designers, dont moi, et trois développeurs"],en:["ODON, short for odontology, is a virtual reality serious game for dental students. Students play a dentist in their own practice: they welcome a patient, review the patient's record, put on their protective gear, then place a rubber dam, a procedure that isolates a tooth before treatment.","The game started as a tutored project in the AMINJ master's programme at INU Champollion, for the Faculty of Dental Surgery and the University Hospital in Toulouse. It is part of the ODON project, which is building a digital health learning resource centre for teachers and students.","- Audience: second-year dentistry students in pre-clinical training","- Platform: virtual reality headsets, with distribution planned on the faculty's online learning platform","- Deliverable: a playable proof of concept, built with Unity","- Team: five students, two game and level designers, including me, and three developers"]}],
+  ["contribution",{fr:["J'ai travaillé sur ODON comme level designer et modélisateur 3D, pendant le projet tutoré à l'INU Champollion. Je n'ai pas développé le jeu : mon rôle portait sur l'espace et les objets avec lesquels l'étudiant apprend.","- Co-conception du parcours de l'étudiant, de l'accueil du patient à la pose de la digue","- Level design du cabinet : salle d'attente, salle opératoire, emplacement des équipements et du miroir","- Modélisation 3D des assets du jeu dans Blender"],en:["I worked on ODON as a level designer and 3D artist, during the tutored project at INU Champollion. I did not code the game: my role covered the space and the objects students learn with.","- Co-designing the student journey, from welcoming the patient to placing the dam","- Level design of the practice: waiting room, treatment room, placement of the equipment and the mirror","- 3D modelling of the game assets in Blender"]},null,null,[
+   {lay:'m3d',items:[{k:'cabinet',big:1,src:'m3d/cabinet.json',poster:'img/od/m3d-cabinet.webp',alt:{fr:"Modèle 3D du cabinet dentaire",en:"3D model of the dental practice"},cap:{fr:"Le cabinet, de la salle d'attente au fauteuil, avec les couleurs du jeu. Un mur s'efface quand il passe devant la pièce",en:"The practice, from the waiting area to the dental chair, in the game's colours. A wall fades when it comes in front of the room"}},{k:'digue',src:'m3d/digue.json',poster:'img/od/m3d-digue.webp',alt:{fr:"Modèle 3D de la digue",en:"3D model of the dam"},cap:{fr:"La digue en latex, modélisée et riggée dans Blender",en:"The latex dam, modelled and rigged in Blender"}},{k:'cadre',src:'m3d/cadre.json',poster:'img/od/m3d-cadre.webp',alt:{fr:"Modèle 3D du cadre en U",en:"3D model of the U-shaped frame"},cap:{fr:"Le cadre en U et ses picots, modélisé dans Blender",en:"The U-shaped frame and its pins, modelled in Blender"}},{k:'crampon',src:'m3d/crampon.json',poster:'img/od/m3d-crampon.webp',alt:{fr:"Modèle 3D du crampon sans ailettes",en:"3D model of the wingless clamp"},cap:{fr:"Le crampon sans ailettes, pour la pose en parachute",en:"The wingless clamp, for the parachute technique"}},{k:'pince',src:'m3d/pince.json',poster:'img/od/m3d-pince.webp',alt:{fr:"Modèle 3D de la pince d'Ainsworth",en:"3D model of the Ainsworth punch"},cap:{fr:"La pince d'Ainsworth, qui perfore la digue",en:"The Ainsworth punch, used to perforate the dam"}},{k:'dents',src:'m3d/dents.json',poster:'img/od/m3d-dents.webp',alt:{fr:"Modèle 3D de la mâchoire inférieure du patient",en:"3D model of the patient's lower jaw"},cap:{fr:"La mâchoire inférieure du patient, chaque dent séparée et numérotée de 31 à 48",en:"The patient's lower jaw, each tooth separate and numbered 31 to 48"}}]}
+  ]],
+  ["challenge",{fr:["Les étudiants de deuxième année doivent acquérir la gestuelle de la pose de la digue. Ils s'y entraînent en travaux pratiques, sur des simulateurs coûteux et accessibles seulement sur place, sans pouvoir s'exercer librement.","La faculté cherchait un moyen de prolonger cet entraînement : refaire les étapes du protocole en autonomie, sur des cas variés, et ancrer les bons gestes avant de les appliquer sur un vrai patient.","<b>Question de conception :</b> comment faire répéter un protocole clinique exigeant, étape par étape, dans un environnement immersif qui reste réaliste, sûr et facile à prendre en main ?","- Public : étudiants de deuxième et troisième année, en complément des TP sur simulateur","- Contraintes : des outils et des gestes fidèles à la réalité, des étudiants parfois novices en VR, et peu de casques disponibles"],en:["Second-year students have to master the hand movements of rubber dam placement. They practise in lab sessions on simulators that are expensive and only available on site, so they cannot practise freely.","The faculty wanted a way to extend this practice: going through the protocol again independently, on varied cases, and building the right habits before working on a real patient.","<b>Design question:</b> how might we let students rehearse a demanding clinical protocol, step by step, in an immersive environment that stays realistic, safe and easy to pick up?","- Audience: second- and third-year students, alongside simulator lab sessions","- Constraints: tools and movements true to life, students sometimes new to VR, and few headsets available"]}],
+  ["pedagogy",{fr:["Les objectifs pédagogiques ont été fixés dans le Game Design Document. À la fin d'une séance, l'étudiant doit savoir :","- Appliquer les protocoles d'hygiène pré-opératoire dans l'environnement simulé","- Analyser la fiche de suivi d'un patient et repérer les contre-indications, comme une allergie au latex","- Choisir les outils adaptés à l'intervention","- Exécuter les étapes de la pose de la digue, dans le bon ordre","- Renforcer les automatismes appris en TP"],en:["The learning objectives were set in the Game Design Document. By the end of a session, students should be able to:","- Apply pre-operative hygiene protocols in the simulated environment","- Analyse a patient's record and spot contraindications, such as a latex allergy","- Choose the right tools for the procedure","- Carry out the steps of rubber dam placement, in the right order","- Reinforce the habits learned in lab sessions"]}],
+  ["research",{fr:["La conception s'est appuyée sur le support du TP de pose de la digue de la faculté, sur une thèse d'exercice consacrée aux recommandations de bonne pratique de la digue, et sur des réunions avec une interlocutrice de la faculté. De vrais instruments ont été mis à disposition, puis photographiés pour être modélisés au plus près.","L'analyse concurrentielle a situé le projet :","- <a href='https://www.simodontdentaltrainer.com/' target='_blank' rel='noopener noreferrer'>Simodont</a>, un appareil de simulation centré sur la précision des gestes, mais très coûteux et utilisable seulement sur place, comme les simulateurs de TP","- <a href='https://hypnovr.io/fr/' target='_blank' rel='noopener noreferrer'>HypnoVR</a>, un casque utilisé auprès des patients pour réduire leur anxiété : moins un concurrent qu'un complément, qui familiarise les futurs praticiens avec la VR","Les échanges avec la faculté ont aussi montré que le support de TP, bien que solide, ne détaille pas tout : même les gestes qui semblent évidents doivent être expliqués dans le jeu. Ils ont précisé le rôle du crampon, qui décide de la méthode : avec ailettes, une pose classique ; sans ailettes, une pose en parachute."],en:["The design drew on the faculty's lab handout for rubber dam placement, on a dental thesis about best-practice guidelines for the rubber dam, and on meetings with a contact at the faculty. Real instruments were lent to the team, then photographed so they could be modelled as faithfully as possible.","A competitive analysis placed the project:","- <a href='https://www.simodontdentaltrainer.com/' target='_blank' rel='noopener noreferrer'>Simodont</a>, a simulation device focused on precise movements, but very expensive and only usable on site, like the lab simulators","- <a href='https://hypnovr.io/fr/' target='_blank' rel='noopener noreferrer'>HypnoVR</a>, a headset used with patients to reduce their anxiety: less a competitor than a complement, which gets future practitioners used to VR","Talks with the faculty also showed that the lab handout, solid as it is, does not cover everything: even movements that seem obvious have to be explained in the game. They clarified the role of the clamp, which decides the method: with wings, a classic placement; without wings, a parachute placement."]},null,null,[
+   {lay:'duo',items:[odim('pinces',1200,1600,"Les pinces de Brewer et d'Ainsworth, photographiées pour la modélisation","The Brewer and Ainsworth forceps, photographed for modelling"),odim('cadre',1200,1600,"Le cadre en U, qui tend la digue autour de la dent","The U-shaped frame that holds the dam taut around the tooth")]}
+  ]],
+  ["mechanics",{fr:["Chaque séance suit une boucle en trois temps : analyser le nouveau patient, préparer l'équipement, opérer. Une tablette affiche l'étape en cours et passe à la suivante dès qu'elle est validée ; une surbrillance aide à retrouver un objet dans la pièce.","- Une fiche de suivi générée au hasard : antécédents, allergies et dent à traiter, tirés d'une liste prédéfinie","- Une tenue obligatoire : gants, blouse, masque et lunettes, à vérifier dans un miroir avant d'agir sur le patient","- Des gestes aux manettes : saisir un outil, puis rapprocher deux objets et presser la gâchette pour déclencher l'animation, comme la pince de Brewer qui écarte le crampon","- Des déplacements au joystick ou par téléportation, pour limiter le mal des transports","- Trois niveaux de remédiation, validés avec la faculté : une action dangereuse arrête la séance, une erreur mineure est corrigée au compte rendu, une erreur mineure répétée arrête la séance","Les données de chaque séance, temps, réussites et erreurs par étape, sont pensées pour remonter à l'équipe enseignante et repérer les étapes qui posent le plus de difficultés."],en:["Every session follows a three-step loop: analyse the new patient, prepare the equipment, operate. A tablet shows the current step and moves on as soon as it is completed; highlighting helps players find an object in the room.","- A randomly generated patient record: medical history, allergies and the tooth to treat, drawn from a predefined list","- Mandatory protective gear: gloves, gown, mask and glasses, to check in a mirror before touching the patient","- Controller-based movements: grab a tool, then bring two objects together and press the trigger to play the animation, such as the Brewer forceps spreading the clamp","- Movement with the joystick or by teleporting, to limit motion sickness","- Three levels of remediation, agreed with the faculty: a dangerous action stops the session, a minor error is corrected in the report, a repeated minor error stops the session","Session data, time, successes and errors per step, is designed to be passed on to the teaching team, to spot the steps students struggle with most."]},null,null,[
+   {lay:'full',items:[odim('parcours',1920,1200,"Le parcours d'une partie, du menu au compte rendu, redessiné d'après le schéma de flux de l'équipe","A game's flow, from the menu to the report, redrawn from the team's flow chart")]},
+   {lay:'full',items:[odim('protocole',1920,1200,"Le protocole de pose de la digue et ses deux méthodes, redessiné d'après le GDD","The rubber dam protocol and its two methods, redrawn from the GDD")]}
+  ]],
+  ["exploration",{fr:["La direction artistique reproduit un cabinet dentaire moderne, pour l'immersion et le sérieux. La palette associe le blanc de la santé, un vert-bleu pour le soin et le bleu des tenues des praticiens, autour de six mots-clés : précision, hygiène, éducation, technologie, sourire et soin.","Le cabinet se divise en deux zones : une salle d'attente plus chaleureuse, avec plantes et bibliothèque, et une salle opératoire volontairement épurée, pour l'hygiène et la concentration. Une fenêtre ouvre sur l'extérieur pour les personnes sujettes à la claustrophobie, et un miroir permet de vérifier sa tenue.","Le matériel a aussi pesé sur le projet : le jeu était développé pour des casques Meta Quest, alors que le CHU disposait de casques Pico, en petit nombre. L'équipe de développement a donc étudié d'autres pistes pour toucher plus d'étudiants, comme un export WebXR jouable dans le navigateur ou le smartphone glissé dans un étui en carton.","Une version « haute qualité » de la digue a enfin été abandonnée avec l'accord de la faculté : trop longue à réaliser, et peu utile au vu des TP déjà suivis."],en:["The art direction recreates a modern dental practice, for immersion and credibility. The palette pairs the white of health, a blue-green for care and the blue of practitioners' scrubs, around six keywords: precision, hygiene, education, technology, smile and care.","The practice has two areas: a warmer waiting room, with plants and a bookcase, and a deliberately bare treatment room, for hygiene and focus. A window looks outside for people prone to claustrophobia, and a mirror lets players check their gear.","Hardware also weighed on the project: the game was built for Meta Quest headsets, while the hospital had Pico headsets, and only a few of them. The development team therefore explored other ways to reach more students, such as a WebXR export playable in the browser, or a smartphone slipped into a cardboard viewer.","Finally, a high-quality version of the dam was dropped with the faculty's agreement: too long to build, and of little use given the lab sessions students had already attended."]},null,null,[
+   {lay:'duo',items:[odim('moodboard',2000,1600,"Moodboard : références, mots-clés et couleurs principales","Moodboard: references, keywords and main colours"),odim('plan',1672,1338,"Le plan du cabinet : siège d'opération, bureau, équipements et miroir, coin salon","The practice layout: treatment chair, desk, gear and mirror, lounge corner")]},
+   {lay:'duo',items:[odim('blender',1108,485,"Le décor en préparation dans Blender","The set being prepared in Blender",{w:1600,h:1000,fit:'ct dk'}),odim('unity',991,542,"Le cabinet assemblé dans Unity","The practice assembled in Unity",{w:1600,h:1000,fit:'ct dk'})]}
+  ]],
+  ["system",{fr:["Le design system d'ODON a été formalisé après le projet, dans un document de référence de synthèse daté de décembre 2026. Il s'appuie sur le GDD, les notes de réunion et la démo, et distingue ce qui était documenté de ce qui est proposé.","La palette reprend les quatre teintes du GDD : le turquoise du soin, le blanc cassé de la santé, le bleu médical des praticiens et un gris beige neutre. Le turquoise sert d'accent pour la progression et la sélection, avec un texte foncé pour rester lisible.","La typographie Inter, les espacements de 4 à 32 px et les rayons de 12 à 16 px sont des propositions, pensées pour des panneaux lisibles à distance dans le casque.","Deux composants structurent l'interface : la fiche patient, consultable à tout moment, où les allergies doivent sauter aux yeux, et la tablette de procédure, qui affiche l'étape en cours et la suivante. Chaque geste produit un retour : validé, erreur ou attention."],en:["ODON's design system was formalised after the project, in a summary reference document dated December 2026. It draws on the GDD, the meeting notes and the demo, and separates what was documented from what is proposed.","The palette uses the GDD's four colours: turquoise for care, off-white for health, medical blue for practitioners and a neutral beige grey. Turquoise is the accent for progress and selection, with dark text so it stays readable.","The Inter typeface, spacing from 4 to 32 px and corner radii of 12 to 16 px are proposals, designed for panels that stay readable at a distance in the headset.","Two components shape the interface: the patient record, available at any time, where allergies must stand out, and the procedure tablet, which shows the current step and the next one. Every gesture gets feedback: confirmed, error or warning."]},null,null,[
+   {lay:'ds',v:'od'}
+  ]],
+  ["tests",{fr:["Le prototype a été évalué avec une grille de test sous forme de formulaire, en avril 2025 : équipement de protection, dessin de la digue, pose du crampon, pose de la digue, correction au fil dentaire et pose du cadre en U, sur des cas comme celui d'un patient allergique au latex.","En juillet 2025, une séance en présentiel avec la faculté a permis d'essayer le jeu sur les casques Meta de l'équipe et sur les <a href='https://www.picoxr.com/fr/products/pico4-ultra' target='_blank' rel='noopener noreferrer'>casques Pico</a> du CHU. Les retours ont donné une liste d'évolutions, validées avec la faculté :","- Un tutoriel plus directif, qui demande de suivre la tablette, avec des flèches au sol","- Vérifier l'identité du patient, l'état de sa bouche et la dent à traiter","- Un mini-jeu pour placer les repères en croix sur la digue, dans le bon ordre","- Un test d'étanchéité de la digue","- Des contrôles adaptés au smartphone, en cours de test, faute de casques en nombre suffisant","Le jeu a aussi été testé avec des étudiants, qui l'ont globalement apprécié. La vraie difficulté restait la prise en main du casque et des manettes."],en:["The prototype was assessed in April 2025 with a test grid in the form of a questionnaire: protective equipment, marking the dam, placing the clamp, placing the dam, adjusting with dental floss and fitting the U-shaped frame, on cases such as a patient allergic to latex.","In July 2025, an on-site session with the faculty gave the chance to try the game on the team's Meta headsets and on the hospital's <a href='https://www.picoxr.com/fr/products/pico4-ultra' target='_blank' rel='noopener noreferrer'>Pico headsets</a>. The feedback produced a list of changes, approved with the faculty:","- A more directive tutorial that asks players to follow the tablet, with arrows on the floor","- Checking the patient's identity, the state of their mouth and the tooth to treat","- A mini-game to place the cross-shaped marks on the dam, in the right order","- A test of the dam's seal","- Controls adapted to smartphones, being tested, as there were not enough headsets","The game was also tested with students, who liked it overall. The real difficulty was getting to grips with the headset and controllers."]},null,null,[
+   {lay:'full',items:[odim('casque',1920,1080,"Un casque du CHU et sa télécommande étiquetée pour ODON, lors de la séance de juillet 2025","One of the hospital's headsets and its remote, labelled for ODON, at the July 2025 session",{fit:'sm'})]}
+  ]],
+  ["final",{fr:["Le livrable est une preuve de concept jouable en réalité virtuelle, pas une application déployée auprès des étudiants. La démo ci-dessous a été enregistrée dans le casque en juin 2025, avant la séance de juillet et ses évolutions. Elle montre une séance complète, du menu à la pose de la digue :","- Un menu d'accueil, où l'étudiant accepte le partage de ses données et choisit de suivre ou non le tutoriel","- Une salle de tutoriel, pour prendre en main les manettes","- Le cabinet : le patient entre et s'assoit au bureau, l'étudiant lit sa fiche de suivi, puis vérifie sa tenue dans le miroir","- Les étapes de la pose de la digue, guidées par la tablette : le marquage des repères, le crampon sur la dent, la perforation, puis la digue en place avec son cadre","Les pistes pour la suite : une diffusion sur la plateforme d'apprentissage de la faculté, une deuxième intervention, et la creuse de la dent après la pose de la digue."],en:["The deliverable is a playable virtual reality proof of concept, not an app rolled out to students. The demo below was recorded in the headset in June 2025, before the July session and the changes that followed. It shows a full session, from the menu to placing the dam:","- A start menu, where students agree to share their data and choose whether to take the tutorial","- A tutorial room, to get used to the controllers","- The practice: the patient walks in and sits at the desk, the student reads the patient record, then checks their gear in the mirror","- The steps of rubber dam placement, guided by the tablet: marking the dam, the clamp on the tooth, punching the dam, then the dam in place with its frame","Next steps: distribution on the faculty's learning platform, a second procedure, and drilling the tooth once the dam is in place."]},null,null,[
+   {lay:'vid',wide:1,src:'vid/odon-demo.mp4',poster:'vid/odon-demo.jpg',w:960,h:540,cap:{fr:"Démo enregistrée dans le casque, juin 2025 : menu, tutoriel et séance de pose de la digue",en:"Demo recorded in the headset, June 2025: menu, tutorial and a rubber dam session"}},
+   {lay:'gal',items:[odim('d-menu',1280,720,"Le menu : partage des données et tutoriel facultatif","The menu: data sharing and optional tutorial"),odim('d-tuto',1920,1080,"La salle de tutoriel, pour prendre en main les manettes","The tutorial room, to get used to the controllers"),odim('d-accueil',1920,1080,"L'accueil du patient, avec sa fiche de suivi","Welcoming the patient, with the patient record"),odim('d-miroir',1920,1080,"La tenue, vérifiée dans le miroir","Checking the gear in the mirror"),odim('d-reperes',1920,1080,"Le marquage des repères sur la digue","Marking the dam"),odim('d-crampon',1920,1080,"Le crampon, en surbrillance sur la dent","The clamp, highlighted on the tooth"),odim('d-perfo',1920,1080,"La perforation de la digue","Punching the dam"),odim('d-digue',1920,1080,"La digue en place, avec son cadre","The dam in place, with its frame")]}
+  ]],
+  ["outcome",{fr:["ODON a abouti à une preuve de concept jouable, testée avec la faculté et avec des étudiants, qui l'ont globalement appréciée. La vraie difficulté restait la prise en main du casque et des manettes, ce qui souligne la place du tutoriel dans un jeu sérieux en réalité virtuelle.","Ce que je retiens : en XR, il est plus simple de concevoir un parcours gamifié, parce que l'expérience se rapproche beaucoup du monde réel, au point de devenir une simulation.","La logique de développement, elle, reste pointilleuse : l'équipe de développement a dû déboguer la solution à plusieurs reprises."],en:["ODON resulted in a playable proof of concept, tested with the faculty and with students, who liked it overall. The real difficulty was getting to grips with the headset and controllers, which highlights the role of the tutorial in a virtual reality serious game.","What I take away: in XR, designing a gamified journey is easier, because the experience comes very close to the real world, to the point of becoming a simulation.","The development logic, however, remains exacting: the development team had to debug the solution several times."]}]
+ ]},
+"fabchat":{next:"teleco",
+ cat:{fr:"Plateforme web collaborative",en:"Collaborative web platform"},year:"2024–2025",role:{fr:"UI/UX Designer · UX Researcher",en:"UI/UX Designer · UX Researcher"},dur:{fr:"Décembre 2024 à février 2025",en:"December 2024 to February 2025"},place:"Albi",tools:"Figma",
+ cover:{src:'img/fc/cover-maquette.jpg',w:1672,h:941,pos:'6% 50%',alt:{fr:"Maquette de FabChat sur ordinateur et sur mobile : fil d'accueil, communautés, événements et carte des FabLabs, en bleu nuit et cyan",en:"FabChat mockup on desktop and mobile: home feed, communities, events and the FabLab map, in night blue and cyan"},note:{fr:"Maquette générée par IA",en:"AI-generated mockup"}},
+ sd:{fr:"Structurer et partager les connaissances des FabLabs au sein d'une plateforme collaborative.",en:"Structuring and sharing FabLab knowledge on a collaborative platform."},
+ sec:[
+  ["overview",{fr:["FabChat est un concept de plateforme web collaborative, imaginée pour faciliter la transmission et la capitalisation des connaissances au sein des FabLabs. Inspirée des mécanismes communautaires de Stack Overflow, elle réunit une bibliothèque de ressources, des publications, des échanges entre membres et la découverte des contenus à proximité.","- Cadre : une commande groupée de FabLabs d'Albi, en collaboration avec IMT Mines Albi et l'INU Champollion","- Partenaires : albi.lab et Innov'action, l'incubateur d'IMT Mines Albi","- Publics : les FabManagers et les apprenants","- Livrables : un prototype web high-fidelity dans Figma et des parcours utilisateurs"],en:["FabChat is a collaborative web-platform concept designed to help FabLabs preserve, share and reuse knowledge. Inspired by community-driven platforms such as Stack Overflow, it brings together a knowledge library, user contributions, member-to-member communication and location-based discovery of public resources.","- Context: a joint brief from FabLabs in Albi, in collaboration with IMT Mines Albi and INU Champollion","- Partners: albi.lab and Innov'action, the IMT Mines Albi incubator","- Audiences: FabManagers and learners","- Deliverables: a high-fidelity web prototype in Figma and user journeys"]}],
+  ["challenge",{fr:["Les FabManagers accueillent régulièrement de nouveaux apprenants et reprennent souvent les mêmes explications et formations. Une partie des connaissances se transmet ponctuellement, sans être documentée ni structurée pour être réutilisée. Cela mobilise du temps et de l'énergie qui pourraient servir à d'autres activités, ou à un accompagnement plus ciblé.","Le besoin ne se limitait donc pas à créer un espace de discussion : il fallait permettre aux FabManagers de conserver, organiser et partager les savoirs, pour que les apprenants retrouvent des ressources et progressent en autonomie.","<b>Question de conception :</b> comment concevoir un espace collaboratif où les membres d'un FabLab peuvent partager, retrouver et réutiliser facilement leurs connaissances ?"],en:["FabManagers regularly welcome new learners and often have to repeat the same explanations and training sessions. Part of the knowledge is passed on informally, without being documented or structured for reuse. This takes time and energy away from other responsibilities, or from more targeted support.","So the need went beyond a discussion space: FabManagers had to be able to keep, organise and share knowledge, so that learners could find resources and progress independently.","<b>Design question:</b> how might we create a collaborative space where FabLab members can easily share, find and reuse knowledge?"]}],
+  ["goals",{fr:["Cinq objectifs ont guidé la conception :","- Structurer les connaissances et les rendre consultables dans la durée","- Faciliter le partage de savoir-faire entre FabManagers","- Permettre aux apprenants d'accéder aux contenus et de progresser en autonomie","- Simplifier les échanges et le partage de fichiers entre les membres","- Rendre visibles les ressources publiques des FabManagers à l'échelle régionale, grâce à la géolocalisation"],en:["Five goals guided the design:","- Structure knowledge and keep resources accessible over time","- Make it easier for FabManagers to share know-how with each other","- Give learners access to content so they can progress independently","- Simplify conversations and file sharing between members","- Make FabManagers' public resources visible across the region through location-based discovery"]}],
+  ["research",{fr:["J'ai combiné entretiens, questionnaires, observation, analyse documentaire et benchmark, puis construit des personas. Sept FabManagers ont été essentiels à cette enquête sur le besoin.","Ils décrivaient la difficulté de communiquer efficacement avec des publics très différents, entreprises, étudiants et simples curieux, faute d'un moyen de partage d'information adapté. Ils souhaitaient surtout intervenir au moment de l'impression 3D, et non avant : les étapes en amont, comme la conception ou la modélisation 3D, leur semblaient abordables en autonomie.","Des Value Proposition Canvas ont ensuite cartographié chaque public : ses tâches, ses difficultés et ce qu'il en attend. Les FabManagers y décrivent un manque de temps, de personnel et de ressources, face à des publics aux niveaux très différents.","<b>Insight principal :</b> les FabManagers n'ont pas toujours le temps ni l'énergie de reprendre chaque formation depuis le début pour chaque nouvel apprenant. Les connaissances doivent donc être conservées sous une forme réutilisable : l'apprenant consulte des documents et avance de son côté, le FabManager libère du temps pour un accompagnement plus ciblé.","D'où le besoin d'un support qui réunisse les FabManagers et tout leur écosystème. Cet insight a orienté le projet vers une plateforme de capitalisation et de partage des connaissances, plutôt qu'une simple messagerie ou un réseau social généraliste."],en:["I combined interviews, questionnaires, observation, desk research and benchmarking, then built personas. Seven FabManagers were central to this needs assessment.","They described how hard it was to communicate effectively with very different audiences, companies, students and the simply curious, without a suitable way to share information. Above all, they wanted to step in at the 3D printing stage, not before: upstream steps such as design and 3D modelling seemed manageable on one's own.","Value Proposition Canvases then mapped each audience: their jobs, their pains and what they hope to gain. FabManagers described a lack of time, staff and resources, facing audiences with very different skill levels.","<b>Key insight:</b> FabManagers don't always have the time or energy to restart every training session from scratch for each new learner. Knowledge has to be kept in a reusable form: learners consult documents and progress on their own, while FabManagers free up time for more targeted support.","Hence the need for a space that brings FabManagers and their whole ecosystem together. This insight steered the project towards a platform for capturing and sharing knowledge, rather than a simple messaging app or a general social network."]},null,null,[
+   {lay:'gal',items:[fcim('canevas',2400,1350,"Value Proposition Canvas des FabManagers : tâches, difficultés et bénéfices attendus","Value Proposition Canvas for FabManagers: jobs, pains and gains"),fcim('canevas-makers',2000,1125,"Value Proposition Canvas des enthousiastes de la techno et makers","Value Proposition Canvas for tech enthusiasts and makers"),fcim('avant-apres',2000,1125,"L'avant/après : contexte, client, pratiques actuelles et solution envisagée","Before and after: context, client, current practices and the envisioned solution")]}
+  ]],
+  ["concept",{fr:["FabChat reprend les principes communautaires de Stack Overflow : les membres publient des contenus, partagent leurs connaissances, consultent les contributions des autres et échangent autour des pratiques des FabLabs. La plateforme imaginée réunit plusieurs espaces complémentaires :","- Publications : publier des fiches de formation, des procédures, des ressources et des documents","- Bibliothèque de connaissances : retrouver des contenus structurés et réutilisables","- Messagerie : écrire en privé à d'autres FabManagers et à des apprenants","- Partage de fichiers : transmettre des documents entre membres","- Découverte géolocalisée : après connexion, l'apprenant accède aux informations publiques partagées par les FabManagers de sa région","- Profils et communauté : identifier les membres et faciliter les échanges","La géolocalisation ajoute une dimension territoriale : l'apprenant découvre les ressources publiques autour de lui, sans dépendre uniquement de son propre FabLab.","J'ai conçu les parcours nominaux et secondaires autour de quatre usages : consulter, contribuer, échanger et découvrir. L'enjeu UX était de rendre ces actions complémentaires accessibles dans une même expérience web."],en:["FabChat builds on Stack Overflow's community principles: members publish content, share knowledge, consult each other's contributions and discuss FabLab practices. The platform brings together several complementary spaces:","- Knowledge sharing: publish training sheets, procedures, resources and documents","- Knowledge library: find structured, reusable content","- Private messaging: write directly to other FabManagers and to learners","- File sharing: exchange documents with other members","- Location-based discovery: after signing in, learners can access public information shared by FabManagers in their region","- Profiles and community: identify members and make exchanges easier","Location adds a territorial dimension: learners discover the public resources around them, instead of depending only on their own FabLab.","I designed the primary and secondary user journeys around four uses: consult, contribute, exchange and discover. The UX challenge was to bring these complementary actions together in a single web experience."]},null,null,[
+   {lay:'flow',cap:{fr:"Les deux publics de FabChat et leurs interactions, schéma d'après la fiche projet",en:"FabChat's two audiences and how they interact, drawn from the project sheet"},
+    items:[{k:{fr:"Profil 1",en:"Profile 1"},t:"FabManager",d:{fr:"Documente et partage ses savoir-faire : fiches de formation, procédures, documents",en:"Documents and shares know-how: training sheets, procedures, documents"}},
+           {core:1,k:{fr:"Cœur de la plateforme",en:"Core of the platform"},t:{fr:"Bibliothèque de connaissances",en:"Knowledge library"},d:{fr:"Des contenus structurés, consultables et réutilisables dans la durée",en:"Structured content that stays easy to find and reuse"}},
+           {k:{fr:"Profil 2",en:"Profile 2"},t:{fr:"Apprenant",en:"Learner"},d:{fr:"Retrouve les ressources et progresse en autonomie",en:"Finds resources and learns independently"}}],
+    arrows:[{fr:"publie",en:"publishes"},{fr:"consulte",en:"consults"}],
+    bar:{fr:"Autour : messagerie privée et partage de fichiers entre membres, découverte géolocalisée des ressources publiques de la région",en:"Around it: private messaging and file sharing between members, and location-based discovery of public resources in the region"}},
+   {lay:'full',items:[fcim('parcours',928,730,"Les deux parcours du prototype dans Figma : connexion, machines, accueil, profils, notifications, forum et calendrier","The prototype's two flows in Figma: sign-in, machines, home, profiles, notifications, forum and calendar")]}
+  ]],
+  ["exploration",{fr:["La demande imposait au départ un espace virtuel 3D de type « espace de jeu ». L'exploration est partie de là, dans une démarche en cinq temps : immersion, recadrage, imagination, prototypage, déploiement.","Premières pistes : une vue du dessus inspirée de Mario Party, des salles d'atelier animées par un formateur, des mécaniques de plateau et de cartes. Côté personas, trois niveaux se dessinaient : expert, novice et formateur.","Un atelier de post-its a ensuite trié les idées par thème : graphisme, ressources, documentation, tests, interface, retours utilisateurs, accessibilité, modèle économique et gamification. Le mur relève aussi des risques : un rendu trop lourd, d'où l'idée du low poly, la saturation des serveurs et l'isolement des apprenants.","Le projet a finalement été recentré sur le web. Apprendre la 3D dans un environnement 3D s'avérait compliqué pour certains, et la plupart des ressources publiées sont des PDF, des présentations et des documents Word, donc de la 2D. Télécharger de la 2D dans un monde 3D pour apprendre la 3D devenait paradoxal, d'où le choix d'une plateforme web.","Plusieurs idées du mur se retrouvent dans FabChat : une bibliothèque de ressources pour consulter tutoriels et manuels, et des échanges directs entre utilisateurs."],en:["The brief initially required a 3D virtual space in the style of a game environment. Exploration started from there, within a five-step approach: immersion, reframing, ideation, prototyping, rollout.","First leads: a top-down view inspired by Mario Party, workshop rooms led by a trainer, board and card mechanics. Three persona levels emerged: expert, novice and trainer.","A sticky-note workshop then sorted the ideas by theme: visuals, resources, documentation, testing, interface, user feedback, accessibility, business model and gamification. The wall also flags risks: visuals too heavy to run, hence the low-poly idea, server overload, and learners feeling isolated.","The project was eventually refocused on the web. Learning 3D inside a 3D environment proved difficult for some, and most published resources are PDFs, slide decks and Word documents, in other words 2D. Downloading 2D files into a 3D world to learn 3D had become a paradox, hence the choice of a web platform.","Several ideas from the wall carry into FabChat: a resource library to browse tutorials and manuals, and direct exchanges between users."]},null,null,[
+   {lay:'board',items:[im('notes',2400,1350,"Notes de cadrage : la démarche en cinq temps, les premières idées et les objectifs de l'immersion","Framing notes: the five-step approach, first ideas and immersion goals",{src:'img/fc/notes.jpg'}),im('postits',1358,1988,"Le mur de post-its de l'atelier d'idéation, trié par thème","The ideation workshop's sticky-note wall, sorted by theme",{src:'img/fc/postits.jpg'})]},
+   {lay:'gal',items:[fcim('proposition',2000,1125,"La proposition de valeur de la version en réalité virtuelle, avant le recentrage","The value proposition of the virtual-reality version, before the refocus"),fcim('mur-doc',878,494,"Détail du mur : documentation et interface","Wall detail: documentation and interface"),fcim('mur-gamif',960,540,"Détail du mur : modèle économique et gamification","Wall detail: business model and gamification")]}
+  ]],
+  ["system",{fr:["Le design system de FabChat a été formalisé après le projet, dans un document de référence en version 1.0 datée de décembre 2026. Il fixe les fondations de l'interface : principes, couleurs, typographie, espacements, composants, navigation et états.","La direction visuelle repose sur une base bleu nuit, technique et professionnelle. Le cyan reste un accent, réservé aux actions, aux liens actifs et au focus ; les surfaces se distinguent par de légères variations de bleu plutôt que par des effets lumineux.","La typographie s'appuie sur Plus Jakarta Sans, de 36 px pour les titres d'écran à 11 ou 12 px pour les métadonnées. Les espacements suivent une échelle de 4 à 32 px, avec des rayons de 6, 12 et 18 px.","Côté accessibilité, le système vise au minimum le niveau WCAG AA : focus toujours visible, libellés persistants, et jamais la couleur seule pour signaler un état. Ces valeurs restent une base à valider avec les maquettes finales et les tests utilisateurs."],en:["FabChat's design system was formalised after the project, in a reference document, version 1.0, dated December 2026. It sets the interface foundations: principles, colours, typography, spacing, components, navigation and states.","The visual direction rests on a night-blue base, technical and professional. Cyan stays an accent, kept for actions, active links and focus; surfaces stand apart through subtle shifts of blue rather than glow effects.","Typography uses Plus Jakarta Sans, from 36 px for screen titles down to 11 or 12 px for metadata. Spacing follows a 4 to 32 px scale, with 6, 12 and 18 px corner radii.","On accessibility, the system aims for WCAG AA at minimum: always-visible focus, persistent labels, and never colour alone to signal a state. These values remain a baseline to validate against the final mock-ups and user testing."]},null,null,[
+   {lay:'ds'}
+  ]],
+  ["final",{fr:["Le livrable est un prototype web high-fidelity réalisé dans Figma, accompagné des parcours utilisateurs. Il matérialise la proposition d'expérience et les principales fonctionnalités envisagées : c'est un prototype de conception, pas une plateforme déployée.","Après la connexion, l'accueil s'organise en quatre catégories : Machines, Sécurité, Formation / Animation et Communauté. Un panneau de notifications regroupe les demandes de rendez-vous, les demandes d'ami et l'activité du forum. Chaque catégorie mène à un forum où les membres posent leurs questions et joignent des documents.","Les profils affichent le FabLab de rattachement, une catégorie favorite et des badges, qui apportent une part de gamification. Depuis le profil d'un autre membre, on peut l'ajouter en ami ou lui proposer un rendez-vous, qui renvoie au calendrier."],en:["The deliverable is a high-fidelity web prototype built in Figma, together with the user journeys. It brings the proposed experience and its main features to life: it is a design prototype, not a launched platform.","After sign-in, the home screen is organised into four categories: Machines, Safety, Training / Facilitation and Community. A notification panel gathers appointment requests, friend requests and forum activity. Each category leads to a forum where members ask questions and attach documents.","Profiles show the member's home FabLab, a favourite category and badges, which add a touch of gamification. From another member's profile, you can add them as a friend or suggest an appointment, which leads to the calendar."]},null,null,[
+   {lay:'vid',src:'vid/fabchat-demo.mp4',poster:'vid/fabchat-demo.jpg',w:728,h:432,cap:{fr:"Démonstration du prototype Figma : connexion, accueil, forum Formation / Animation, documents joints, calendrier et profil",en:"Walkthrough of the Figma prototype: sign-in, home, the Training / Facilitation forum, attached documents, calendar and profile"}},
+   {lay:'full',items:[fcim('accueil',1826,853,"Accueil : les quatre catégories et le panneau de notifications","Home: the four categories and the notification panel")]},
+   {lay:'duo',items:[fcim('connexion',790,493,"Page de connexion","Sign-in page",{w:1852,h:1158,fit:'ct dk'}),fcim('machines',1852,801,"Catégorie Machines : impression 3D, découpe laser, Arduino, ébénisterie","Machines category: 3D printing, laser cutting, Arduino, woodworking",{w:1852,h:1158,fit:'ct dk'})]},
+   {lay:'duo',items:[fcim('profil-nf',702,462,"Mon profil : FabLab, catégorie favorite et badges","My profile: FabLab, favourite category and badges",{w:702,h:439,fit:'ct dk'}),fcim('profil-membre-nf',345,227,"Profil d'un membre : amis et proposition de rendez-vous","A member's profile: friends and appointment request",{w:702,h:439,fit:'ct dk'})]}
+  ]],
+  ["contribution",{fr:["- Analyse approfondie de la demande et recentrage du cahier des charges","- Démarche immersive et centrée utilisateur, avec des enquêtes menées en immersion dans les FabLabs","- Recherche utilisateur : entretiens, questionnaires, observation, analyse documentaire, benchmark et personas","- Conception des parcours nominaux et secondaires","- Conception UX/UI de la plateforme collaborative","- Prototypage high-fidelity dans Figma"],en:["- In-depth analysis of the request and refocusing of the brief","- Immersive, user-centred approach, with field research carried out inside FabLabs","- User research: interviews, questionnaires, observation, desk research, benchmarking and personas","- Design of the primary and secondary user journeys","- UX/UI design of the collaborative platform","- High-fidelity prototyping in Figma"]}],
+  ["results",{fr:["FabChat formalise une réponse au problème d'une transmission répétitive et peu pérenne des connaissances dans les FabLabs. La proposition combine capitalisation documentaire, entraide communautaire, communication directe et accès aux ressources publiques à proximité. Elle vise à rendre les savoirs plus faciles à retrouver et à réutiliser, tout en favorisant l'autonomie des apprenants.","Le projet montre une démarche de Product Design qui relie recherche utilisateur, structuration fonctionnelle, parcours et prototypage d'une expérience collaborative."],en:["FabChat sets out an answer to a recurring problem in FabLabs: knowledge that is passed on repeatedly and not preserved. The proposal combines documentation, community support, direct communication and access to nearby public resources. It aims to make knowledge easier to find and reuse, while helping learners become more independent.","The project shows a user-centred Product Design approach that connects user research, functional structure, journeys and the prototyping of a collaborative experience."]}]
+ ]},
+"teleco":{next:"foncier-fute",
+ cat:{fr:"Jeu sérieux multijoueur",en:"Multiplayer serious game"},year:"2023",role:{fr:"Chef de projet · Level Designer",en:"Project Lead · Level Designer"},dur:{fr:"7 semaines, octobre à novembre 2023",en:"7 weeks, October to November 2023"},place:"Albi",tools:"Unity, Figma, Canva, GitHub",
+ cover:{src:'img/tc/cover-ia.jpg',w:1672,h:941,pos:'20% 50%',alt:{fr:"Couverture de Téléco'Com : un commercial en chemise rouge devant un immeuble de bureaux surmonté d'une antenne, avec le titre et le slogan « Sensibilisez, apprenez, agissez »",en:"Téléco'Com cover: a salesperson in a red shirt in front of an office building topped with an antenna, with the title and the tagline \"Raise awareness, learn, act\""},note:{fr:"Illustration générée par IA",en:"AI-generated illustration"}},
+ sd:{fr:"Faire adopter des gestes plus écologiques aux salariés d'Orange, en jouant ensemble à leur propre métier.",en:"Getting Orange employees to adopt greener habits by playing their own jobs, together."},
+ sec:[
+  ["overview",{fr:["Téléco'Com, jeu de mots entre télécom et écologie, est un jeu sérieux multijoueur en 2D, vu de dessus, qui sensibilise les salariés d'Orange à la transition écologique dans les télécoms. Chaque joueur incarne son métier, technicien ou commercial, et accomplit dans un open-space virtuel des tâches de son quotidien, en apprenant à les faire de façon plus responsable.","Le projet est né d'une mise en situation du Master AMINJ Game de l'INU Champollion : trois équipes, jouant chacune une start-up de jeux sérieux, répondaient au même brief d'Orange. Mon équipe, présentée sous le nom de Serio, a conçu et prototypé le jeu en sept semaines.","- Client : Orange","- Public : les salariés, en priorité les techniciens et les commerciaux","- Équipe : cinq personnes, deux développeurs, un graphiste, une conceptrice pédagogique et moi","- Livrable : un prototype jouable sous Unity, rendu le 23 novembre 2023"],en:["Téléco'Com, a play on \"telecom\" and \"eco\", is a top-down 2D multiplayer serious game that raises Orange employees' awareness of the ecological transition in telecoms. Each player takes on their own job, technician or salesperson, and carries out everyday tasks in a virtual open-plan office, learning to do them more responsibly.","The project came out of a role-play in the AMINJ Game master's programme at INU Champollion: three teams, each playing a serious-game start-up, answered the same brief from Orange. My team, pitching as Serio, designed and prototyped the game in seven weeks.","- Client: Orange","- Audience: employees, first of all technicians and salespeople","- Team: five people, two developers, a graphic artist, an instructional designer and me","- Deliverable: a playable Unity prototype, handed in on 23 November 2023"]}],
+  ["contribution",{fr:["J'ai été chef de projet et level designer de tout le jeu. Je gérais aussi les échanges entre l'équipe et Orange pour les livrables.","- Level design de la carte : ses quatre espaces, leurs postes de tâche et la place de chaque niveau","- Level design des tâches et de leur progression sur trois niveaux, comme l'optimisation du Wi-Fi d'un bâtiment","- Conception des tâches des techniciens et des commerciaux, avec l'équipe","- Écriture de l'arbre de dialogue du niveau 2 des commerciaux, avec 33 chemins possibles","- Gestion du projet, maquette, préparation et soutenance de la présentation au client","- Intégration des musiques du jeu"],en:["I was the project lead and the level designer for the whole game. I also handled the exchanges between the team and Orange for the deliverables.","- Level design of the map: its four areas, their task stations and where each level sits","- Level design of the tasks and their three-level progression, such as optimising a building's Wi-Fi","- Designing the technicians' and salespeople's tasks, with the team","- Writing the dialogue tree for the salespeople's level 2, with 33 possible paths","- Project management, mock-up, preparing and delivering the pitch to the client","- Integrating the game's music"]},null,null,[
+   {lay:'full',items:[tcim('carte',1920,1282,"La carte du prototype vue de dessus : les espaces de métier à gauche, l'extérieur et les clients à droite","The prototype's map from above: the work areas on the left, the outside and the customers on the right")]}
+  ]],
+  ["challenge",{fr:["Orange voulait « un format ludique et engageant, simple à déployer » pour sensibiliser tous ses salariés aux enjeux de la transition énergétique dans les télécoms, et les amener à agir concrètement, quel que soit leur métier.","Des ateliers comme la Fresque du climat fonctionnaient avec les cadres, mais peinaient à toucher les équipes de terrain, peu intéressées ou angoissées par le sujet. Le plan stratégique de l'entreprise donnait quatre pistes : mesurer l'impact carbone, améliorer l'efficacité énergétique, mettre les box en veille la nuit et recycler les équipements.","<b>Question de conception :</b> comment donner envie d'agir à des salariés qui ne veulent pas entendre parler d'écologie, sans jamais les culpabiliser ?","- Public : tous les métiers, en priorité les techniciens, les plus difficiles à convaincre, et les commerciaux ; un public parfois âgé","- Contraintes : un prototype en sept semaines, un ton positif et jamais anxiogène, peu de texte pour faciliter la traduction, un hébergement sur les serveurs de l'entreprise"],en:["Orange wanted \"a fun, engaging format that is easy to roll out\" to make all its employees aware of what the energy transition means for telecoms, and get them to act, whatever their job.","Workshops such as the Climate Fresk worked well with managers, but struggled to reach field teams, who were uninterested in the topic or found it distressing. The company's strategic plan offered four leads: measuring the carbon footprint, improving energy efficiency, putting set-top boxes on standby at night and recycling equipment.","<b>Design question:</b> how do you make employees who don't want to hear about ecology want to act, without ever making them feel guilty?","- Audience: every job, first of all technicians, the hardest to convince, and salespeople; sometimes an older audience","- Constraints: a prototype in seven weeks, a positive tone that never feels alarming, little text to make translation easier, hosting on the company's own servers"]}],
+  ["pedagogy",{fr:["La présentation au client distinguait deux niveaux d'objectifs :","- Objectifs stratégiques : sensibiliser les salariés à la transition écologique et améliorer l'image écologique de l'entreprise","- Objectifs pédagogiques : apporter des connaissances sur l'impact des télécoms sur l'environnement, changer les habitudes des salariés et montrer l'écologie sous un jour positif","Concrètement, chaque tâche fait pratiquer un geste du métier : optimiser un réseau pour qu'il consomme moins, conseiller un téléphone reconditionné ou réparable, réparer une box plutôt que la remplacer, choisir un moyen de transport moins polluant."],en:["The pitch to the client set out two levels of objectives:","- Strategic objectives: raise employees' awareness of the ecological transition and improve the company's green image","- Learning objectives: build knowledge of telecoms' environmental impact, change employees' habits and show ecology in a positive light","In practice, each task has players rehearse a real gesture of their job: optimising a network so it uses less energy, recommending a refurbished or repairable phone, repairing a set-top box rather than replacing it, choosing a less polluting way to travel."]}],
+  ["level",{fr:["La carte reprend un open-space vu de dessus, dans l'esprit d'Among Us : quatre espaces reliés par des passages. La salle des commerciaux reproduit une boutique, avec vitrines de téléphones et comptoir ; la salle des serveurs accueille les techniciens ; la salle de pause sert de lieu de rencontre ; l'extérieur mène aux maisons et aux immeubles des clients.","Les niveaux d'une même tâche ne sont pas au même endroit, pour faire circuler les joueurs dans toute la carte. Chaque tâche monte en difficulté sur trois niveaux. Pour le Wi-Fi, par exemple : une maison familiale, puis un immeuble avec un switch, puis un grand bâtiment avec un routeur.","Dans cette tâche, le joueur place des répéteurs autour de la box : chaque pièce passe du rouge au vert quand elle est couverte, et le but est de tout couvrir avec le moins d'équipement possible."],en:["The map is a top-down open-plan office, in the spirit of Among Us: four areas linked by passages. The sales room is a shop, with phone displays and a counter; the server room is the technicians' area; the break room is a meeting point; the outside leads to the customers' houses and buildings.","The levels of a given task are spread across different places, so players move around the whole map. Each task gets harder over three levels. For Wi-Fi, for instance: a family house, then a building with a switch, then a large building with a router.","In this task, players place repeaters around the router: each room turns from red to green once it is covered, and the goal is to cover everything with as little equipment as possible."]},null,null,[
+   {lay:'gal',items:[tcim('commerciaux',1920,1322,"La salle des commerciaux : vitrines de téléphones, comptoir et clients","The sales room: phone displays, counter and customers",{w:1600,h:1100,fit:'ct'}),tcim('serveurs',1918,1084,"La salle des serveurs, le terrain des techniciens","The server room, the technicians' area",{w:1600,h:1100,fit:'ct'}),tcim('pause',832,656,"La salle de pause","The break room",{w:1600,h:1100,fit:'ct'}),tcim('exterieur',1576,1299,"L'extérieur : les maisons et les immeubles des clients","The outside: the customers' houses and buildings",{w:1600,h:1100,fit:'ct'})]},
+   {lay:'vid',fit:'sm',src:'vid/tc-wifi.mp4',poster:'vid/tc-wifi.jpg',w:966,h:542,cap:{fr:"La tâche Wi-Fi en test dans Unity : des répéteurs pour couvrir chaque pièce, du rouge au vert",en:"The Wi-Fi task being tested in Unity: repeaters to cover every room, from red to green"}}
+  ]],
+  ["mechanics",{fr:["Après la connexion, le joueur choisit son mode. En entraînement, il joue seul, se déplace librement et apprend les règles avec l'aide des messages de connaissances. En multijoueur, il héberge une partie ou en rejoint une avec un code, choisit son métier et échange avec les autres par chat.","Chaque tâche suit la même boucle : un message « Saviez-vous que… » explique l'enjeu écologique du geste, puis un mini-jeu le fait pratiquer. La réussite rapporte une médaille de bronze, d'argent ou d'or et fait avancer une jauge commune ; la partie se termine quand elle est pleine, avec un récapitulatif des médailles.","- Une solution acceptée mais non optimale ne fait pas progresser le niveau et coûte un point de score","- Un « green score » classe les joueurs entre eux","- Le ton reste positif : le jeu valorise les bons gestes sans culpabiliser"],en:["After signing in, players choose a mode. In training, they play alone, move around freely and learn the rules with the help of knowledge pop-ups. In multiplayer, they host a game or join one with a code, pick their job and chat with the others.","Every task follows the same loop: a \"Did you know…\" message explains the ecological stake of the gesture, then a mini-game has players practise it. Success earns a bronze, silver or gold medal and fills a shared gauge; the game ends when it is full, with a recap of the medals.","- An accepted but sub-optimal solution does not advance the level and costs a point","- A \"green score\" ranks the players","- The tone stays positive: the game rewards good habits without making anyone feel guilty"]},null,null,[
+   {lay:'flow',fw:1,cap:{fr:"La boucle d'une tâche, d'après le document de conception de l'équipe",en:"The loop of a task, based on the team's design document"},
+    items:[{k:{fr:"Avant",en:"Before"},t:{fr:"Saviez-vous que…",en:"Did you know…"},d:{fr:"Un message court explique l'enjeu écologique du geste",en:"A short message explains the ecological stake of the gesture"}},
+           {core:1,k:{fr:"Mini-jeu",en:"Mini-game"},t:{fr:"Le geste du métier",en:"The job gesture"},d:{fr:"Réseau, Wi-Fi, dialogue client, réparation : trois niveaux de difficulté",en:"Networks, Wi-Fi, customer dialogue, repairs: three difficulty levels"}},
+           {k:{fr:"Après",en:"After"},t:{fr:"Médaille et jauge",en:"Medal and gauge"},d:{fr:"Bronze, argent ou or, et la jauge commune avance",en:"Bronze, silver or gold, and the shared gauge fills up"}}],
+    arrows:[{fr:"puis",en:"then"},{fr:"rapporte",en:"earns"}],
+    bar:{fr:"Deux modes : l'entraînement en solo, et le multijoueur avec un code de partie et un chat",en:"Two modes: solo training, and multiplayer with a game code and chat"}}
+  ]],
+  ["exploration",{fr:["La première piste reprenait le principe d'Among Us jusqu'au bout : des agents écoresponsables, des saboteurs infiltrés, des réunions et des votes. La version retenue est entièrement coopérative : tout le monde avance vers la même jauge.","L'équipe a d'abord imaginé les tâches de trois métiers, techniciens, commerciaux et marketeurs, avant de se concentrer sur les deux premiers pour le prototype. Chaque tâche a été esquissée avant d'être produite, et les dialogues des commerciaux ont été écrits sous forme d'arbres, où chaque réplique ouvre une branche.","Après la présentation de mi-parcours, Orange a demandé des tâches plus concrètes, pour mieux se représenter le jeu, ainsi qu'un calendrier et un budget détaillés.","La direction artistique mise sur une 2D en aplats, lisible vue de dessus, avec des personnages reconnaissables à leur tenue : rouge pour les commerciaux, vert avec une sacoche à outils pour les techniciens."],en:["The first idea took the Among Us formula all the way: eco-agents, hidden saboteurs, meetings and votes. The version we kept is fully cooperative: everyone works towards the same gauge.","The team first imagined tasks for three jobs, technicians, salespeople and marketers, then focused on the first two for the prototype. Each task was sketched before being produced, and the sales dialogues were written as trees, where every line opens a branch.","After the mid-point presentation, Orange asked for more concrete tasks, to picture the game more easily, along with a detailed schedule and budget.","The art direction relies on flat 2D, easy to read from above, with characters recognisable by their outfit: red for salespeople, green with a tool bag for technicians."]},null,null,[
+   {lay:'duo',items:[tcim('croquis-reseau',1350,619,"Esquisse de la tâche Architecture réseau : relier des machines par des switchs, en suivant le temps de transfert et la consommation","Sketch of the network architecture task: linking machines through switches, tracking transfer time and power use",{w:1600,h:1000,fit:'ct'}),tcim('croquis-wifi',762,599,"Esquisse de la tâche Wi-Fi : la portée de la box et des répéteurs dans une maison","Sketch of the Wi-Fi task: the range of the router and repeaters in a house",{w:1600,h:1000,fit:'ct'})]},
+   {lay:'duo',items:[tcim('dialogue-n1',1460,1180,"L'arbre de dialogue du niveau 1 : vendre un téléphone reconditionné","The level 1 dialogue tree: selling a refurbished phone",{w:1600,h:1200,fit:'ct'}),tcim('dialogue-n2',1920,1259,"L'arbre du niveau 2, que j'ai écrit : 33 chemins, dont 5 mènent à la réussite complète","The level 2 tree, which I wrote: 33 paths, 5 of which lead to full success",{w:1600,h:1200,fit:'ct'})]},
+   {lay:'duo',items:[tcim('perso-commercial',1863,1090,"Le commercial, de face, de profil et de dos","The salesperson, from the front, side and back",{w:1600,h:900,fit:'ct'}),tcim('perso-technicien',1920,972,"Le technicien et sa sacoche à outils","The technician and his tool bag",{w:1600,h:900,fit:'ct'})]}
+  ]],
+  ["final",{fr:["Le livrable est un prototype jouable, réalisé sous Unity et rendu le 23 novembre 2023 avec la présentation au client, un planning et un chiffrage. Il contient :","- Un menu avec les modes entraînement et multijoueur, et l'hébergement d'une partie par code","- La carte complète, où plusieurs joueurs se déplacent en même temps","- Une tâche de technicien, « File d'attente » : allumer un serveur et une machine virtuelle pour vider les files d'attente de quatre services","- Une tâche de commercial en dialogue, où chaque réponse oriente la vente","La vidéo montre le menu, puis un déplacement dans la carte, de la salle des serveurs à la boutique."],en:["The deliverable is a playable prototype, built in Unity and handed in on 23 November 2023 together with the client pitch, a schedule and a cost estimate. It includes:","- A menu with training and multiplayer modes, and hosting a game with a code","- The full map, where several players move around at the same time","- A technician task, \"Queue\": switching on a server and a virtual machine to clear the queues of four services","- A sales task built on dialogue, where every answer steers the sale","The video shows the menu, then a walk through the map, from the server room to the shop."]},null,null,[
+   {lay:'vid',src:'vid/tc-demo.mp4',poster:'vid/tc-demo.jpg',w:960,h:540,cap:{fr:"Démo du prototype : le menu, puis un déplacement de la salle des serveurs à la boutique",en:"Prototype demo: the menu, then a walk from the server room to the shop"}},
+   {lay:'vid',fit:'xs',src:'vid/tc-multi.mp4',poster:'vid/tc-multi.jpg',w:912,h:940,cap:{fr:"Deux joueurs dans la même partie, chacun dans sa fenêtre",en:"Two players in the same game, each in their own window"}},
+   {lay:'gal',items:[tcim('multi-cle',1918,1033,"La clé de connexion pour rejoindre une partie","The connection key to join a game"),tcim('file-attente',1424,808,"La tâche File d'attente : quatre services, des utilisateurs en attente et trois objectifs","The Queue task: four services, waiting users and three objectives"),tcim('tache-reussie',1918,1112,"Files vidées, objectifs remplis : la tâche est complétée avec trois étoiles","Queues cleared, objectives met: the task is completed with three stars"),tcim('dialogue',962,556,"La tâche de dialogue des commerciaux : choisir une réponse face au client","The sales dialogue task: choosing an answer for the customer")]}
+  ]],
+  ["outcome",{fr:["Mon équipe a été retenue face aux deux autres, et le projet a ensuite été approfondi par des professionnels d'Orange.","Le jeu se distinguait par sa simplicité : il représente clairement les tâches à faire pour les salariés, se prend en main facilement, et surtout, il se joue à plusieurs.","Pour une deuxième phase, nous avions proposé d'ajouter les traductions, les tâches restantes et d'autres métiers, une carte plus grande et des tutoriels."],en:["My team was selected over the other two, and the project was then taken further by professionals at Orange.","The game stood out for its simplicity: it clearly shows the tasks employees can do, it is easy to pick up, and above all, it is multiplayer.","For a second phase, we had proposed adding translations, the remaining tasks and other jobs, a larger map and tutorials."]}]
+ ]}
+};
+
+/* ---------- helpers ---------- */
+const L=()=>T[S.lang];
+const tr=o=>o==null?o:(typeof o==='string'?o:o[S.lang]);
+const words=(s,base=0)=>s.split(' ').map((w,i)=>`<span class="w"><span style="--i:${i+base}">${w}</span></span>`).join(' ');
+const ph=(n,label,extra='')=>`<div class="ph" ${extra}><span class="n">${n}</span><span class="t">${L().vis} · ${label}</span></div>`;
+const sh=(n,a,b='')=>`<div class="sh rv"><span class="lbl"><b>${n}/</b> ${a}</span><span class="lbl">${b}</span></div>`;
+const para=arr=>{let h='',ul=[];const flush=()=>{if(ul.length){h+=`<ul>${ul.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`;ul=[]}};arr.forEach(x=>{if(x.startsWith('- '))ul.push(x.slice(2));else{flush();h+=`<p>${x}</p>`}});flush();return h};
+const coverImg=(c,fit)=>`<div class="ph has-img"${fit?` style="aspect-ratio:${c.w}/${c.h}"`:''}><img src="${c.src}" alt="${tr(c.alt)}" width="${c.w}" height="${c.h}"${c.pos?` style="object-position:${c.pos}"`:''} decoding="async">${c.note?`<span class="t">${tr(c.note)}</span>`:''}</div>`;
+const fig=m=>m.ph?`<figure class="fig"><div class="ph" style="aspect-ratio:${m.r||'16/10'}"><span class="n">${m.n||''}</span><span class="t">${L().vis} · ${tr(m.cap)}</span></div></figure>`:`<figure class="fig${m.fit?' '+m.fit:''}"><button type="button" class="zoom" data-zoom="${m.src}" style="aspect-ratio:${m.w}/${m.h}" aria-label="${L().zoom} : ${tr(m.alt)}"><img src="${m.src}" alt="${tr(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"></button>${m.cap?`<figcaption class="lbl">${tr(m.cap)}</figcaption>`:''}</figure>`;
+const flow=b=>`<figure class="flow rv"><div class="fl${b.fw?' fw':''}">${b.items.map((n,i)=>`${i?`<div class="fl-a fl-a${i}" aria-hidden="true">${IC.right}<span class="lbl">${tr(b.arrows[i-1])}</span></div>`:''}<div class="fl-n${n.core?' core':''}"><span class="lbl">${tr(n.k)}</span><b>${tr(n.t)}</b><p>${tr(n.d)}</p></div>`).join('')}</div>${b.bar?`<p class="fl-bar">${tr(b.bar)}</p>`:''}${b.cap?`<figcaption class="lbl">${tr(b.cap)}</figcaption>`:''}</figure>`;
+const vst=b=>`<div class="mx mx-full rv"><figure class="fig vid${b.fit?' '+b.fit:''}" data-vst><div class="vbox" style="aspect-ratio:${b.w}/${b.h}"><video muted loop playsinline preload="none" poster="${b.poster}" width="${b.w}" height="${b.h}" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate" tabindex="-1" aria-hidden="true"><source src="${b.src}" type="video/mp4"></video></div><figcaption class="lbl">${tr(b.cap)}</figcaption></figure></div>`;
+const dss=()=>{const fr=S.lang==='fr',t=(a,b)=>fr?a:b;
+ const C=[[t('Nuit','Night'),'#06152F','color.background.primary'],[t('Bleu profond','Deep blue'),'#0E2A5B','color.surface.primary'],['Cyan','#00D1FF','color.accent.cyan'],[t('Bleu','Blue'),'#2F6BFF','color.action.primary'],[t('Gris','Grey'),'#94A3B8',''],[t('Clair','Light'),'#F4F7FB','']];
+ const smp=t('Partager le savoir des FabLabs','Share FabLab know-how');
+ const TY=[['Display','36 px · Bold',36,700],['H1','28 px · Bold',28,700],['H2','22 px · Semibold',22,600],['H3','18 px · Semibold',18,600],['Body','14–16 px · Regular',16,400],['Label','12–14 px · Medium',14,500],['Caption','11–12 px · Regular',12,400]];
+ const ok='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>',wa='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3.5v5.5M8 12v.5"/></svg>',er='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>';
+ return `<div class="dss rv"><div class="dss-hd"><i aria-hidden="true"></i>FabChat · Design System v1.0</div>
+ <div><h4>${t('Couleurs','Colours')}</h4><div class="dss-pal">${C.map(c=>`<div class="dss-sw"><i style="background:${c[1]}" aria-hidden="true"></i><b>${c[0]}</b><span>${c[1]}</span>${c[2]?`<code>${c[2].replace(/\./g,'.<wbr>')}</code>`:''}</div>`).join('')}</div></div>
+ <div class="dss-row"><div><h4>${t('Typographie','Typography')} · Plus Jakarta Sans</h4><div class="dss-ty">${TY.map(y=>`<div><small>${y[0]}<br>${y[1]}</small><p style="font-size:${y[2]}px;font-weight:${y[3]}">${smp}</p></div>`).join('')}</div></div>
+ <div class="dss-ui"><div><h4>${t('Boutons','Buttons')}</h4><div class="dss-bt"><span class="p">${t('Publier','Post')}</span><span class="s">${t('Voir le profil','View profile')}</span><span class="n">${t('Annuler','Cancel')}</span></div></div>
+ <div><h4>${t('Champ de recherche · focus','Search field · focus')}</h4><span class="dss-lb">${t('Recherche','Search')}</span><div class="dss-in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>${t('Rechercher une ressource','Search for a resource')}</div></div>
+ <div><h4>${t('États','States')}</h4><div class="dss-st"><span style="color:var(--ok)">${ok}${t('Succès','Success')}</span><span style="color:var(--wa)">${wa}${t('En attente','Pending')}</span><span style="color:var(--er)">${er}${t('Erreur','Error')}</span></div></div>
+ <div><h4>${t('Espacements','Spacing')}</h4><div class="dss-sp">${[[1,4],[2,8],[3,12],[4,16],[6,24],[8,32]].map(([k,v])=>`<div><span>space.${k} · ${v} px</span><i style="width:${v*4}px" aria-hidden="true"></i></div>`).join('')}</div></div>
+ <div><h4>${t('Rayons','Corner radius')}</h4><div class="dss-rd">${[['sm',6],['md',12],['lg',18]].map(([k,v])=>`<div><i style="border-radius:${v}px" aria-hidden="true"></i>${k} · ${v} px</div>`).join('')}</div></div>
+ </div></div></div>`};
+const dsod=()=>{const fr=S.lang==='fr',t=(a,b)=>fr?a:b;
+ const C=[[t('Turquoise','Turquoise'),'#17C7A8','color.primary',1],[t('Blanc cassé','Off-white'),'#E9E8E8','color.surface',1],[t('Bleu médical','Medical blue'),'#3F8AC9','color.medical',1],[t('Gris beige','Beige grey'),'#BDB6B2','color.neutral',1],[t('Bleu nuit','Night blue'),'#173548','color.text',0],[t('Rouge','Red'),'#D95762','color.error',0]];
+ const smp=t('Poser la digue, étape par étape','Placing the dam, step by step');
+ const TY=[['H1','28 px · Semibold',28,600],['H2','20 px · Semibold',20,600],['H3','16 px · Semibold',16,600],['Body','14 px · Regular',14,400],['Small','12 px · Regular',12,400]];
+ const ST2=[['v',t('Analyser la fiche patient','Analyse the patient record'),t('Validé','Done')],['v',t("Préparer l'environnement",'Prepare the environment'),t('Validé','Done')],['c',t('Sélectionner le crampon','Select the clamp'),t('En cours','In progress')],['n',t('Positionner la digue','Position the dam'),t('À venir','Up next')]];
+ return `<div class="dss od rv"><div class="dss-hd"><i aria-hidden="true"></i>ODON · Design System, ${t('version de synthèse','summary version')}</div>
+ <div><h4>${t('Couleurs','Colours')}</h4><div class="dss-pal">${C.map(c=>`<div class="dss-sw"><i style="background:${c[1]}" aria-hidden="true"></i><b>${c[0]}</b><span>${c[1]}</span><code>${c[2].replace(/\./g,'.<wbr>')}</code><small class="${c[3]?'doc':''}">${c[3]?t('Documenté','Documented'):t('Proposé','Proposed')}</small></div>`).join('')}</div></div>
+ <div class="dss-row"><div class="dss-lft"><div><h4>${t('Typographie','Typography')} · Inter · ${t('proposée','proposed')}</h4><div class="dss-ty">${TY.map(y=>`<div><small>${y[0]}<br>${y[1]}</small><p style="font-size:${y[2]}px;font-weight:${y[3]}">${smp}</p></div>`).join('')}</div></div>
+ <div><h4>${t('Fiche patient','Patient record')}</h4><div class="dss-fp"><div class="h"><small>${t('Consultable à tout moment','Available at any time')}</small>${t('Dossier de suivi','Follow-up record')}</div><div class="r"><small>${t('Antécédents','Medical history')}</small>${t('Historique, interventions','History, procedures')}</div><div class="r al"><small>${t('Allergies','Allergies')}</small><b>${t('Latex\u00a0: à vérifier','Latex: to check')}</b></div><div class="r"><small>${t('Diagnostic','Diagnosis')}</small>${t('Douleur, dent concernée','Pain, affected tooth')}</div></div></div></div>
+ <div class="dss-ui"><div><h4>${t('Tablette de procédure','Procedure tablet')}</h4><div class="dss-tab"><span class="k">${t('Étape en cours','Current step')}</span><span class="h">${t('Pose de la digue','Rubber dam placement')}</span><div class="tb"><i></i></div>${ST2.map((x,i)=>`<div class="s ${x[0]}"><span>0${i+1}</span>${x[1]}<em>${x[2]}</em></div>`).join('')}<span class="go">${t('Étape suivante','Next step')}</span></div></div>
+ <div><h4>${t('Retours de geste','Gesture feedback')}</h4><div class="dss-st"><span style="color:var(--ok)"><i class="ring" aria-hidden="true"></i>${t('Geste validé','Gesture confirmed')}</span><span style="color:var(--er)"><i class="ring" aria-hidden="true"></i>${t('Erreur','Error')}</span><span style="color:var(--wa)"><i class="ring" aria-hidden="true"></i>${t('Attention','Warning')}</span></div></div>
+ <div><h4>${t('Espacements','Spacing')}</h4><div class="dss-sp">${[4,8,12,16,24,32].map(v=>`<div><span>space · ${v} px</span><i style="width:${v*4}px" aria-hidden="true"></i></div>`).join('')}</div></div>
+ <div><h4>${t('Rayons des cartes','Card radius')}</h4><div class="dss-rd">${[12,16].map(v=>`<div><i style="border-radius:${v}px" aria-hidden="true"></i>${v} px</div>`).join('')}</div></div>
+ </div></div></div>`};
+const m3=b=>`<div class="mx ${b.items.length>2?'m3g':'mx-duo'} rv">${b.items.map(it=>`<figure class="fig${it.big?' big':''}"><div class="m3d" data-m3d="${it.k}" data-src="${it.src}" tabindex="0" role="img" aria-label="${tr(it.alt)}. ${L().m3}"><img class="m3p" src="${it.poster}" alt="" width="1000" height="1000" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="m3h"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v2.6h-2.6"/></svg>${L().m3}</span></div><figcaption class="lbl">${tr(it.cap)}</figcaption></figure>`).join('')}</div>`;
+const media=b=>b.lay==='m3d'?m3(b):b.lay==='ds'?(b.v==='od'?dsod():dss()):b.lay==='vid'?vst(b):b.lay==='flow'?flow(b):b.lay==='gal'?`<div class="gal rv"><div class="sc" tabindex="0">${b.items.map(fig).join('')}</div><div class="gb"><button class="ib" type="button" data-gal="-1" aria-label="${L().prev}">${IC.left}</button><button class="ib" type="button" data-gal="1" aria-label="${L().nxt}">${IC.right}</button></div></div>`:`<div class="mx mx-${b.lay} rv">${b.items.map(fig).join('')}</div>`;
+function lb(z){let d=$('#lb');if(!d){document.body.insertAdjacentHTML('beforeend',`<dialog id="lb" class="lb"><img alt=""><span class="ib lbx" aria-hidden="true">${IC.x||'×'}</span></dialog>`);d=$('#lb');d.addEventListener('close',()=>{if(S.lenis)S.lenis.start();if(lb.from)lb.from.focus({preventScroll:true})})}const i=d.querySelector('img'),src=z.querySelector('img');i.src=z.dataset.zoom;i.alt=src.alt;d.setAttribute('aria-label',src.alt);lb.from=z;d.showModal();if(S.lenis)S.lenis.stop()}
+
+/* ---------- views ---------- */
+function home(){
+ const l=L(),f=P.filter(p=>p.f);
+ return `
+ <section class="hero ${S.first&&!RM?'':'quick'}" id="s-hero">
+  <div class="wrap">
+   <div class="hero-top fade" style="--d:.9s"><span class="lbl"><b>01/</b> Portfolio Moïse Obiang</span><span class="lbl">${l.introNote}</span></div>
+   <div><h1>${words(l.title)}</h1></div>
+   <div>
+    <div class="hero-b fade" style="--d:1.6s">
+     <p class="lead">${l.lead}</p>
+     <div class="act">
+      <div class="row"><button class="btn p" type="button" data-go="work">${l.cta1} ${IC.arrow}</button><button class="btn" type="button" data-go="contact">${l.cta2}</button></div>
+     </div>
+    </div>
+    <p class="roles" style="margin-top:18px">${l.roles.split(' · ').map((r,i)=>`<span class="rl" style="--i:${i}"><span>${r}</span></span>`).join('')}</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="s-work">
+  <div class="wrap">
+   ${sh('02',l.s2,'001 → '+String(f.length).padStart(3,'0'))}
+   <h2 class="rv s2h">${l.s2h}</h2>
+   <div class="g12 works">
+    ${f.map((p,i)=>{const live=!!CS[p.id];return `<button type="button" class="card rv c${i+1}" data-go="${live?p.id:'work'}">
+      ${live&&CS[p.id].cover?coverImg(CS[p.id].cover,i===2):ph(p.n,live?l.cover:l.soon)}
+      <div class="meta"><span class="lbl">${p.n}</span><h3><span>${p.t}</span></h3><span class="tag ${live?'on':''}">${live?l.cs:l.soon}</span><p>${tr(p.s)} · ${p.y}</p></div>
+     </button>`}).join('')}
+   </div>
+   <div class="more rv"><button class="btn" type="button" data-go="work">${l.all} ${IC.arrow}</button></div>
+  </div>
+ </section>
+
+ <section class="sec" style="padding-top:0">
+  <div class="wrap">
+   ${sh('03',l.lkLbl,'')}
+   <div class="lk">
+    <button type="button" class="rv" data-go="expertise"><span class="lbl">/expertise</span><div class="lkv lk-mq" aria-hidden="true"><div class="mq">${[...EXP,...EXP].map(e=>`<span>${e[0]}</span>`).join('')}</div></div><div><h3>${l.expT} ${IC.arrow}</h3><p>${l.lkExpD}</p></div></button>
+    <button type="button" class="rv" data-go="about"><span class="lbl">/about</span><div class="lkv lk-fx" aria-hidden="true">${l.facts.map((f,i)=>`<span class="fx" style="--i:${i}"><b>${f[0]}</b><span>${f[1]}</span></span>`).join('')}</div><div><h3>${l.about} ${IC.arrow}</h3><p>${l.lkAboutD}</p></div></button>
+   </div>
+  </div>
+ </section>
+
+ <div class="wrap"><div class="cta rv"><p>${l.ctaQ}</p><button class="btn p" type="button" data-go="contact">${l.cta2} ${IC.arrow}</button></div></div>`;
+}
+
+const pageHead=(path,title,sub='')=>`<section class="ph-head"><div class="wrap"><span class="lbl"><b>${path}</b></span><h1 style="margin-top:20px">${words(title)}</h1>${sub?`<p class="fade" style="--d:.4s">${sub}</p>`:''}</div></section>`;
+const nextPage=(r,label)=>`<div class="wrap"><button class="next" type="button" data-go="${r}"><span class="lbl"><b>→</b> ${L().nextPage}</span><h2>${label} ${IC.right}</h2></button></div>`;
+
+function expertise(){
+ const l=L();
+ return pageHead('/expertise',l.expH,l.expSub)+`
+ <section class="sec intro" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="wrap">
+   ${sh('01',l.s3,l.introNote)}
+   <div class="g12"><p class="big rv">${l.intro1}</p><p class="sm rv">${l.intro2}</p></div>
+  </div>
+ </section>
+ <section class="sec" style="padding-top:0">
+  <div class="wrap">
+   ${sh('02',l.s4,'09')}
+   <h2 class="rv" style="font-size:var(--h1);max-width:14ch;margin-bottom:56px">${l.s4h}</h2>
+   <div class="xl">${EXP.map((e,i)=>`<div class="xr rv"><span class="lbl k">0${i+1}</span><h3>${e[0]}</h3><p>${tr(e[1])}</p></div>`).join('')}</div>
+  </div>
+ </section>
+ <section class="sec end" style="padding-top:0">
+  <div class="wrap">
+   ${sh('03',l.s5,'Discover → Deliver')}
+   <h2 class="rv" style="font-size:var(--h1);max-width:16ch;margin-bottom:72px">${l.s5h}</h2>
+   <div class="proc">${PROC.map((p,i)=>`<div class="st rv" style="transition-delay:${i*90}ms"><span class="lbl">0${i+1}</span><h3>${p[0]}</h3><p>${tr(p[1])}</p></div>`).join('')}</div>
+  </div>
+ </section>`;
+}
+
+function about(){
+ const l=L();
+ return pageHead('/about',l.s6h)+`
+ <section class="sec ab" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="wrap">
+   ${sh('01',l.s6,'MO/')}
+   <div class="g12" style="row-gap:40px">
+    <div class="pic rv"><figure class="portrait"><img src="img/portrait.jpg" alt="${l.portraitAlt}" width="760" height="950" decoding="async"></figure></div>
+    <div class="tx rv">
+     ${l.bio.map(b=>`<p>${b}</p>`).join('')}
+     <div class="facts">${l.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+     <div class="edu"><span class="lbl">${l.eduT}</span><ol>${l.edu.map(e=>`<li><span class="lbl">${e[0]}</span><div><b>${e[1]}</b><span>${e[2]}</span><span>${e[3]}</span></div></li>`).join('')}</ol></div>
+    </div>
+   </div>
+  </div>
+ </section>`+nextPage('contact',l.contact);
+}
+
+function contact(){
+ const l=L();
+ return `<section class="sec ct" style="padding-top:140px">
+  <div class="wrap">
+   <span class="lbl"><b>/contact</b></span>
+   <h1 class="phrase" id="phrase" style="margin-top:20px">${l.phrase.split(' ').map((w,i)=>`<span class="${l.phraseHl.includes(w)?'hl':''}" style="--i:${i}">${w}</span>`).join(' ')}</h1>
+   <div class="g12">
+    <div class="det rv">
+     <div><span class="lbl">${l.mail}</span><br><a href="mailto:gheffreyobiang@gmail.com">gheffreyobiang@gmail.com</a></div>
+     <div><span class="lbl">${l.tel}</span><br><a href="tel:+33758078146">+33 7 58 07 81 46</a></div>
+     <div><span class="lbl">${l.li}</span><br><a href="https://www.linkedin.com/in/mo%C3%AFse-obiang-mba-462092227/" target="_blank" rel="noopener">Moïse Obiang ↗</a></div>
+    </div>
+    <form id="cf" novalidate>
+     <div class="fh"><div><span class="lbl" id="fcount">${l.step} 0 ${l.of} 4</span><p class="lbl" style="margin-top:4px">${l.fHint}</p></div><div class="fm">${MONO('bg')}${MONO('dr')}</div></div>
+     <div class="bar"><i></i></div>
+     <div class="fl" data-k="name"><label for="f-name">${l.fName}<span>✓</span></label><input id="f-name" autocomplete="name" required></div>
+     <div class="fl" data-k="mail"><label for="f-mail">${l.fMail}<span>✓</span></label><input id="f-mail" type="email" autocomplete="email" required></div>
+     <div class="fl" data-k="subj"><label for="f-subj">${l.fSubj}<span>✓</span></label><input id="f-subj" autocomplete="off" placeholder="${l.fSubjP}" required></div>
+     <div class="fl" data-k="msg"><label for="f-msg">${l.fMsg} <small style="color:var(--mut);font-weight:400;margin-left:auto;margin-right:8px">${l.fMsgH}</small><span>✓</span></label><textarea id="f-msg" required></textarea></div>
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><p class="fmsg" id="fmsg" role="status"></p><button class="btn p" type="submit">${l.send} ${IC.arrow}</button></div>
+    </form>
+   </div>
+  </div>
+ </section>`;
+}
+
+function work(){
+ const l=L();
+ return `<section class="ph-head"><div class="wrap">
+  <span class="lbl"><b>/work</b> 001 → ${P[P.length-1].n}</span>
+  <h1 style="margin-top:20px">${words(l.wTitle)}</h1>
+  <p class="fade" style="--d:.4s">${l.wSub}</p>
+  <div class="flt" role="group" aria-label="Filtres">${l.flt.map((f,i)=>`<button type="button" data-f="${f[0]}" aria-pressed="${i===0}">${f[1]}</button>`).join('')}</div>
+  <div class="wl">${P.map(p=>{const live=!!CS[p.id];return `<${live?'button type="button"':'div'} class="wr" data-c="${p.c}" ${live?`data-go="${p.id}"`:''}><span class="lbl k">${p.n}</span><h3>${p.t}</h3><span class="ds">${tr(p.d)}</span></${live?'button':'div'}>`}).join('')}</div>
+ </div></section>
+ <div style="height:120px"></div>`;
+}
+
+function study(id){
+ const l=L(),c=CS[id],p=P.find(x=>x.id===id),nx=P.find(x=>x.id===c.next);
+ const secs=c.sec.map((s,i)=>{const [k,body,todo,kind,mx]=s;const content=tr(body);const has=Array.isArray(content)?content.length>0:false;const vis=kind==='mock'||kind==='gal'||!!mx;const draft=!has&&!vis;return {k,content,todo:tr(todo),kind,mx,draft,n:String(i+2).padStart(2,'0')}});
+ const meta=[[l.mCat,tr(c.cat)],[l.mYear,c.year],[l.mRole,tr(c.role)],[c.durL?tr(c.durL):l.mDur,tr(c.dur)],[l.mPlace,c.place],[l.mTools,c.tools]];
+ return `
+ <section class="cs-cover"><div class="wrap">
+  <button class="back" type="button" data-go="work">${IC.left} ${l.back}</button>
+  <span class="num">${p.n}/ ${l.cs}</span>
+  <h1>${words(p.t)}</h1>
+  <p class="sd fade" style="--d:.35s">${tr(c.sd)}</p>
+  <div class="mg fade" style="--d:.5s">${meta.map(m=>`<div class="${m[1]?'':'td'}"><span class="lbl">${m[0]}</span><b>${m[1]||l.todo}</b></div>`).join('')}</div>
+  <div class="fade" style="--d:.65s">${c.cover?coverImg(c.cover,1):ph(p.n,l.cover)}</div>
+ </div></section>
+ <section class="cs-body"><div class="wrap"><div class="g12">
+  <aside class="rail" aria-label="Sections">
+   <ol>${secs.map(s=>`<li class="${s.draft?'d-item':''}"><button type="button" data-cs="cs-${s.k}"><span>${s.n}</span>${tr(ST[s.k])}</button></li>`).join('')}</ol>
+   <label><input type="checkbox" id="drafts" ${S.drafts?'checked':''}> ${l.drafts}</label>
+  </aside>
+  <div class="cs-main">
+   ${secs.map(s=>`<section class="cs-s ${s.draft?'is-draft':''}" id="cs-${s.k}">
+     <div class="hd rv"><span class="lbl"><b>${s.n}/</b></span><h2>${tr(ST[s.k])}</h2></div>
+     <div class="ct2 rv">
+      ${s.content&&s.content.length?para(s.content):''}
+      ${s.todo?`<div class="draft"><b>${l.todo}</b>${s.todo}</div>`:''}
+     </div>
+     ${s.mx?s.mx.map(media).join(''):''}
+     ${!s.mx&&s.kind==='mock'?`<div class="mock rv">${ph(p.n,l.desk)}${ph('',l.mob)}</div>`:''}
+     ${!s.mx&&s.kind==='gal'?`<div class="gal rv"><div class="sc" tabindex="0">${[1,2,3,4].map(i=>ph('0'+i,l.gal+' '+i)).join('')}</div><div class="gb"><button class="ib" type="button" data-gal="-1" aria-label="${l.prev}">${IC.left}</button><button class="ib" type="button" data-gal="1" aria-label="${l.nxt}">${IC.right}</button></div></div>`:''}
+   </section>`).join('')}
+  </div>
+ </div></div></section>
+ <div class="wrap"><button class="next" type="button" data-go="${nx.id}"><span class="lbl"><b>${nx.n}/</b> ${l.next}</span><h2>${nx.t} ${IC.right}</h2></button></div>`;
+}
+
+/* ---------- render & router ---------- */
+const app=$('#app');
+let io=null, railIO=null;
+function render(scrollTop=true){
+ const r=S.route;
+ document.documentElement.lang=S.lang;
+ app.innerHTML=r==='work'?work():r==='expertise'?expertise():r==='about'?about():r==='contact'?contact():CS[r]?study(r):home();
+ document.body.classList.toggle('hide-drafts',!S.drafts);
+ chrome();
+ bind();
+ if(scrollTop){if(S.lenis)S.lenis.scrollTo(0,{immediate:true});else scrollTo(0,0)}
+ S.first=false;
+}
+function chrome(){
+ const l=L();
+ $('#n-work').textContent=l.work;$('#n-exp').textContent=l.expT;$('#n-about').textContent=l.about;$('#n-contact').textContent=l.contact;
+ $('#n-work').setAttribute('aria-current',S.route==='work'||!!CS[S.route]);
+ $('#n-exp').setAttribute('aria-current',S.route==='expertise');$('#n-about').setAttribute('aria-current',S.route==='about');$('#n-contact').setAttribute('aria-current',S.route==='contact');
+ $('#mnu').innerHTML=[['home',l.home],['work',l.work],['expertise',l.expT],['about',l.about],['contact',l.contact]].map((m,i)=>`<button type="button" data-go="${m[0]}"><span>0${i+1}</span>${m[1]}</button>`).join('');
+ menu(false);
+ $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+ const th=$('#theme');th.innerHTML=S.theme==='dark'?IC.sun:IC.moon;th.setAttribute('aria-label',S.theme==='dark'?l.themeD:l.themeL);
+ $('#f-note').textContent=l.note;
+ document.documentElement.dataset.theme=S.theme;
+ $('#prog').style.display=CS[S.route]?'block':'none';
+}
+function menu(on){const m=$('#mnu');m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);$('#menu').setAttribute('aria-expanded',on)}
+function route(){
+ const h=location.hash.slice(1);
+ S.route=(['work','expertise','about','contact'].includes(h)||CS[h])?h:'home';
+ render();
+ if(S.pendingSec){const id=S.pendingSec;S.pendingSec=null;requestAnimationFrame(()=>toSec(id))}
+}
+function go(r){
+ if(r==='home'&&S.route==='home'){if(S.lenis)S.lenis.scrollTo(0);else scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
+ if((location.hash.slice(1)||'home')===r){route();return}
+ location.hash=r;
+}
+function toSec(id){
+ const el=document.getElementById(id); if(!el)return;
+ const y=el.getBoundingClientRect().top+scrollY-(id==='s-hero'?scrollY+0:72);
+ if(S.lenis)S.lenis.scrollTo(id==='s-hero'?0:y,{duration:1.4});else scrollTo({top:id==='s-hero'?0:y,behavior:RM?'auto':'smooth'});
+}
+addEventListener('hashchange',route);
+
+/* global clicks */
+document.addEventListener('click',e=>{
+ const lbd=e.target.closest('#lb'); if(lbd){lbd.close();return}
+ const z=e.target.closest('[data-zoom]'); if(z){lb(z);return}
+ if(e.target.closest('#menu')){menu(!$('#mnu').classList.contains('on'));return}
+ const g=e.target.closest('[data-go]'); if(g){e.preventDefault();menu(false);go(g.dataset.go);return}
+ const s=e.target.closest('[data-sec]'); if(s){e.preventDefault();if(S.route!=='home'){S.pendingSec=s.dataset.sec;go('home')}else toSec(s.dataset.sec);return}
+ const c=e.target.closest('[data-cs]'); if(c){toSec(c.dataset.cs);return}
+ const lg=e.target.closest('[data-lang]'); if(lg){S.lang=lg.dataset.lang;store.set('mo-lang',S.lang);const y=scrollY;render(false);if(S.lenis)S.lenis.scrollTo(y,{immediate:true});else scrollTo(0,y);return}
+ if(e.target.closest('#theme')){S.theme=S.theme==='dark'?'light':'dark';store.set('mo-theme',S.theme);chrome();return}
+ const gb=e.target.closest('[data-gal]'); if(gb){const sc=gb.closest('.gal').querySelector('.sc');sc.scrollBy({left:+gb.dataset.gal*sc.clientWidth*.8,behavior:RM?'auto':'smooth'});return}
+});
+['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{S.skipIntro=true},{passive:true,once:true}));
+
+/* per-view bindings */
+function bind(){
+ if(io)io.disconnect(); if(railIO)railIO.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);if(en.target.id==='phrase')setTimeout(()=>$('#cf')&&$('#cf').classList.add('in'),RM?0:L().phrase.split(' ').length*90+500)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+ $$('.rv,#phrase').forEach(el=>io.observe(el));
+ // work filters
+ $$('.flt button').forEach(b=>b.onclick=()=>{$$('.flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.wr').forEach(r=>r.classList.toggle('hide',f!=='all'&&r.dataset.c!==f))});
+ // case study rail + drafts
+ const dt=$('#drafts'); if(dt)dt.onchange=()=>{S.drafts=dt.checked;document.body.classList.toggle('hide-drafts',!S.drafts)};
+ const rb=$$('.rail button');
+ if(rb.length){railIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)rb.forEach(b=>b.setAttribute('aria-current',b.dataset.cs===en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});$$('.cs-s').forEach(s=>railIO.observe(s))}
+ // form
+ $$('.dss').forEach(d=>d.onpointermove=e=>{const r=d.getBoundingClientRect();d.style.setProperty('--mx',(e.clientX-r.left)+'px');d.style.setProperty('--my',(e.clientY-r.top)+'px')});
+ const f=$('#cf'); if(f)form(f);
+ vstage();
+ m3stage();
+}
+/* 3D models (ODON): the viewer module and three.js load only when a model comes near the screen */
+let m3Stop=[],m3Mod=null;
+function m3stage(){
+ m3Stop.forEach(f=>f());m3Stop=[];
+ const boxes=$$('[data-m3d]');if(!boxes.length)return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const box=e.target;
+  (m3Mod||(m3Mod=import('./js/od3d.js'))).then(m=>{if(box.isConnected)m3Stop.push(m.mount(box))}).catch(()=>box.classList.add('failed'))}),{rootMargin:'300px 0px'});
+ boxes.forEach(b=>io.observe(b));
+ m3Stop.push(()=>io.disconnect());
+}
+/* demo video caught in the neural web: no controls, plays while in view */
+let vstStop=[];
+function vstage(){
+ vstStop.forEach(f=>f());vstStop=[];
+ $$('[data-vst]').forEach(fg=>{
+  const v=fg.querySelector('video');
+  v.muted=true;v.defaultMuted=true;
+  let vis=false,live=true;
+  const play=()=>{if(!live||!vis||RM||document.hidden||!v.paused)return;const pr=v.play();if(pr)pr.catch(()=>{})};
+  const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis){if(!RM){v.preload='auto';play()}}else v.pause()},{rootMargin:'160px 0px'});
+  const onPause=()=>setTimeout(play,80),onVis=()=>{if(document.hidden)v.pause();else play()};
+  v.addEventListener('pause',onPause);document.addEventListener('visibilitychange',onVis);
+  io.observe(fg);
+  vstStop.push(()=>{live=false;vis=false;io.disconnect();document.removeEventListener('visibilitychange',onVis);v.removeEventListener('pause',onPause);v.pause()});
+ });
+}
+function form(f){
+ const l=L(),st={name:false,mail:false,subj:false,msg:false};
+ const fl=k=>f.querySelector(`.fl[data-k="${k}"]`);
+ const upd=()=>{
+  const n=Object.values(st).filter(Boolean).length; S.progress=n/4;
+  Object.keys(st).forEach(k=>{fl(k).classList.toggle('ok',st[k]);if(st[k])fl(k).classList.remove('bad')});
+  $('#fcount').textContent=`${l.step} ${n} ${l.of} 4`;
+  f.querySelector('.bar i').style.setProperty('--p',n/4);
+  const p=n/4,dr=f.querySelectorAll('.dr path, .dr circle'),seg=[[0,.4],[.4,.75],[.75,1]];
+  dr.forEach((el,i)=>{const[a,b]=seg[i];el.style.setProperty('--o',1-Math.min(1,Math.max(0,(p-a)/(b-a))))});
+ };
+ $('#f-name').oninput=e=>{st.name=e.target.value.trim().length>=2;upd()};
+ $('#f-mail').oninput=e=>{st.mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.target.value.trim());upd()};
+ $('#f-msg').oninput=e=>{st.msg=e.target.value.trim().length>=20;upd()};
+ $('#f-subj').oninput=e=>{st.subj=e.target.value.trim().length>=3;upd()};
+ f.onsubmit=e=>{e.preventDefault();const m=$('#fmsg');
+  if(Object.values(st).every(Boolean)){const v=id=>$(id).value.trim();
+   location.href='mailto:gheffreyobiang@gmail.com?subject='+encodeURIComponent(v('#f-subj'))+'&body='+encodeURIComponent(v('#f-msg')+'\n\n'+v('#f-name')+' · '+v('#f-mail'));
+   f.classList.add('done');m.textContent=l.fOk;S.progress=1}
+  else{Object.keys(st).forEach(k=>fl(k).classList.toggle('bad',!st[k]));m.textContent=l.fBad}};
+ S.progress=0; upd();
+}
+
+/* cursor coordinates (hero only) + case progress */
+const xy=$('#xy');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){
+ addEventListener('pointermove',e=>{const on=S.route==='home'&&scrollY<innerHeight*.7;xy.style.opacity=on?1:0;if(on){xy.style.transform=`translate(${e.clientX+16}px,${e.clientY+14}px)`;xy.textContent=`x ${(e.clientX/innerWidth).toFixed(2)} · y ${(e.clientY/innerHeight).toFixed(2)}`}});
+}
+/* highlight each role in turn */
+if(!RM){let ri=-1;setTimeout(()=>setInterval(()=>{const rs=$$('.roles .rl');if(!rs.length){ri=-1;return}ri=(ri+1)%rs.length;rs.forEach((r,i)=>r.classList.toggle('on',i===ri))},1700),2600)}
+/* Expertises and About panels take turns, hover or not */
+if(!RM){let li=-1;setInterval(()=>{const lk=$('.lk');if(!lk)return;const bs=[...lk.children];if(lk.matches(':hover')||!bs.some(b=>b.classList.contains('in'))){bs.forEach(b=>b.classList.remove('act'));return}li=(li+1)%bs.length;bs.forEach((b,i)=>b.classList.toggle('act',i===li))},2800)}
+const pg=$('#prog i');
+addEventListener('scroll',()=>{if(CS[S.route]){const h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?scrollY/h:0})`}},{passive:true});
+
+route();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const S=window.MO;
+/* smooth scroll */
+if(window.Lenis&&!S.reduced){S.lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});const raf=t=>{S.lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+
+/* neural network that forms MO/ */
+const cv=document.getElementById('gl');
+if(window.THREE){try{
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,1.5)); R.setSize(innerWidth,innerHeight,false);
+ const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100); cam.position.z=10;
+ const group=new THREE.Group(); scene.add(group);
+ let mob=innerWidth<760; const N=mob?420:820;
+ const COL={light:{ink:new THREE.Color('#111111'),acc:new THREE.Color('#244BFF')},dark:{ink:new THREE.Color('#F5F3EE'),acc:new THREE.Color('#6B85FF')}};
+ const U={uT:{value:0},uMorph:{value:S.reduced?1:0},uSpread:{value:1},uAspect:{value:innerWidth/innerHeight},uMouse:{value:new THREE.Vector2(9,9)},uMouseOn:{value:0},uGlow:{value:0},uPR:{value:R.getPixelRatio()},uAlpha:{value:1},uLine:{value:0},uInk:{value:COL[S.theme].ink.clone()},uAcc:{value:COL[S.theme].acc.clone()}};
+ const COMMON=`uniform float uT,uMorph,uSpread,uAspect,uMouseOn,uGlow,uPR;uniform vec2 uMouse;
+ attribute vec3 aMono;attribute vec3 aNet;attribute float aR;varying float vHi;varying float vG;
+ vec4 place(){
+  vec3 n=aNet*uSpread+vec3(sin(uT*.35+aR*40.),cos(uT*.3+aR*31.),sin(uT*.25+aR*17.))*.14;
+  float m=clamp(uMorph*1.2-aR*.2,0.,1.);m=m*m*(3.-2.*m);
+  vec3 p=mix(aMono,n,m);
+  vec4 mv=modelViewMatrix*vec4(p,1.);
+  vec4 cp=projectionMatrix*mv;vec2 nd=cp.xy/cp.w;vec2 d=nd-uMouse;d.x*=uAspect;
+  float h=smoothstep(.34,0.,length(d))*uMouseOn*m;
+  mv.xy+=normalize(d+vec2(1e-4))*h*.35;
+  vHi=h;vG=step(aR,uGlow)*m;
+  return mv;}`;
+ const FRAG=`uniform vec3 uInk,uAcc;uniform float uAlpha,uLine;varying float vHi;varying float vG;`;
+ const pMat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
+  vertexShader:COMMON+`void main(){vec4 mv=place();gl_Position=projectionMatrix*mv;gl_PointSize=clamp((1.7+aR*1.5+vHi*3.5+vG*1.5)*uPR*(9./-mv.z),1.,14.);}`,
+  fragmentShader:FRAG+`void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;float k=max(vHi,vG);vec3 c=mix(uInk,uAcc,k);gl_FragColor=vec4(c,uAlpha*(.55+.45*k)*smoothstep(.5,.3,r));}`});
+ const lMat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
+  vertexShader:COMMON+`void main(){vec4 mv=place();gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:FRAG+`void main(){float k=max(vHi,vG);gl_FragColor=vec4(mix(uInk,uAcc,k),uLine*(.16+.6*k));}`});
+
+ const sample=()=>{const w=600,h=240,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.font='700 212px "Space Grotesk", Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('MO/',w/2,h/2+10);const d=x.getImageData(0,0,w,h).data,p=[];for(let y=0;y<h;y+=2)for(let i=0;i<w;i+=2)if(d[(y*w+i)*4+3]>140)p.push([i,y]);return p};
+ const fontReady=document.fonts?Promise.race([document.fonts.load('700 212px "Space Grotesk"'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}):Promise.resolve();
+ let introAt=Infinity, built=false;
+ fontReady.then(()=>{
+  const px=sample(),W=mob?3.7:4.8;
+  const mono=new Float32Array(N*3),net=new Float32Array(N*3),rnd=new Float32Array(N);
+  for(let i=0;i<N;i++){
+   const q=px.length?px[(Math.random()*px.length)|0]:[300,120];
+   mono[i*3]=(q[0]-300)/600*W;mono[i*3+1]=-(q[1]-120)/600*W;mono[i*3+2]=(Math.random()-.5)*.3;
+   const th=Math.random()*6.2832,ph=Math.acos(2*Math.random()-1),r=Math.cbrt(Math.random());
+   net[i*3]=r*Math.sin(ph)*Math.cos(th)*7.6;net[i*3+1]=r*Math.sin(ph)*Math.sin(th)*4.3;net[i*3+2]=r*Math.cos(ph)*3-1;
+   rnd[i]=Math.random();
+  }
+  const pairs=[],seen=new Set();
+  for(let i=0;i<N;i++){let b1=-1,b2=-1,d1=1e9,d2=1e9;
+   for(let j=0;j<N;j++){if(i===j)continue;const dx=net[i*3]-net[j*3],dy=net[i*3+1]-net[j*3+1],dz=net[i*3+2]-net[j*3+2],dd=dx*dx+dy*dy+dz*dz;if(dd<d1){d2=d1;b2=b1;d1=dd;b1=j}else if(dd<d2){d2=dd;b2=j}}
+   [[b1,d1],[b2,d2]].forEach(([j,dd])=>{if(j<0||dd>2.4)return;const k=i<j?i+'_'+j:j+'_'+i;if(!seen.has(k)){seen.add(k);pairs.push(i,j)}});
+  }
+  const pg=new THREE.BufferGeometry();
+  pg.setAttribute('position',new THREE.BufferAttribute(net,3));pg.setAttribute('aMono',new THREE.BufferAttribute(mono,3));pg.setAttribute('aNet',new THREE.BufferAttribute(net,3));pg.setAttribute('aR',new THREE.BufferAttribute(rnd,1));
+  const M=pairs.length,lm=new Float32Array(M*3),ln=new Float32Array(M*3),lr=new Float32Array(M);
+  pairs.forEach((n,v)=>{for(let a=0;a<3;a++){lm[v*3+a]=mono[n*3+a];ln[v*3+a]=net[n*3+a]}lr[v]=rnd[n]});
+  const lg=new THREE.BufferGeometry();
+  lg.setAttribute('position',new THREE.BufferAttribute(ln,3));lg.setAttribute('aMono',new THREE.BufferAttribute(lm,3));lg.setAttribute('aNet',new THREE.BufferAttribute(ln,3));lg.setAttribute('aR',new THREE.BufferAttribute(lr,1));
+  const pts=new THREE.Points(pg,pMat),lines=new THREE.LineSegments(lg,lMat);
+  pts.frustumCulled=lines.frustumCulled=false; group.add(lines,pts);
+  introAt=performance.now()+1400; built=true;
+ });
+
+ const ms={x:0,y:0};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;U.uMouse.value.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));U.uMouseOn.value=1;ms.x=U.uMouse.value.x;ms.y=U.uMouse.value.y});
+ document.addEventListener('pointerleave',()=>U.uMouseOn.value=0);
+ addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();U.uAspect.value=cam.aspect;mob=innerWidth<760});
+
+ let morph=U.uMorph.value,alpha=1,gx=0,gy=0,glow=0,last=performance.now(),rx=0,ry=0;
+ const t0=performance.now();
+ const loop=now=>{
+  const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+  const home=S.route==='home',y=scrollY,vh=innerHeight;
+  const intro=home&&!S.skipIntro&&!S.reduced&&now<introAt;
+  const mt=intro?0:1;
+  morph+=(mt-morph)*(1-Math.pow(mt>morph?(S.skipIntro?.02:.35):.02,dt));
+  U.uMorph.value=built?morph:0;
+  const vw=Math.tan(cam.fov*Math.PI/360)*cam.position.z*cam.aspect;
+  gx=(1-morph)*(mob?0:vw*.42); gy=(1-morph)*(mob?1.5:.25);
+  group.position.set(gx,gy,0);
+  const gls=document.querySelector('.dss');let gIn=false;if(gls){const gr=gls.getBoundingClientRect();gIn=gr.top<vh*.85&&gr.bottom>vh*.15}
+  const ta=!built?0:home?(y<vh*.7?1:.5):S.route==='contact'?.6:gIn?.8:.38;
+  alpha+=(ta-alpha)*(1-Math.pow(.05,dt));
+  U.uAlpha.value=alpha; U.uLine.value=alpha*Math.min(1,Math.max(0,(morph-.55)/.45));
+  U.uSpread.value=1+Math.min(y/vh,3)*.07;
+  const inC=S.route==='contact';
+  glow+=((inC?S.progress:0)-glow)*(1-Math.pow(.1,dt)); U.uGlow.value=glow;
+  const k=S.reduced?0:morph;
+  rx+=(ms.y*.08-rx)*.05; ry+=(ms.x*.15-ry)*.05;
+  group.rotation.set(rx*k,(t*.03+y*.00012)*k+ry*k,0);
+  U.uT.value=S.reduced?0:t;
+  const c=COL[S.theme]; U.uInk.value.lerp(c.ink,.08); U.uAcc.value.lerp(c.acc,.08);
+  R.render(scene,cam);
+  requestAnimationFrame(loop);
+ };
+ requestAnimationFrame(loop);
+}catch(err){console.warn('WebGL',err);cv.style.display='none'}}
+else cv.style.display='none';
+}
+</script>
+</body>
+</html>
