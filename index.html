@@ -259,6 +259,8 @@ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradien
 .chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:500 14px Inter,sans-serif;transition:all .3s}
 .chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .fmsg{font-size:14px;color:var(--mut);min-height:1.6em}
+.fmsg a{color:inherit}
+#cf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .done .fmsg{color:var(--ink);border-left:2px solid var(--acc);padding-left:12px}
 @media(max-width:760px){.ct form,.ct .det{grid-column:1/-1}}
 
@@ -572,7 +574,7 @@ fr:{work:"Projets",about:"À propos",contact:"Contact",themeL:"Passer en thème 
  s7:"Contact",phrase:"Vous avez un projet en tête ? Créons ensemble quelque chose qui a du sens.",phraseHl:["sens."],
  mail:"E-mail",tel:"Téléphone",li:"LinkedIn",
  fName:"Votre nom",fMail:"Votre e-mail",fSubj:"Objet du message",fSubjP:"Ex. : Proposition de poste de Product Designer",fMsg:"Votre message",fMsgH:"20 caractères minimum",send:"Envoyer",step:"Étape",of:"sur",
- fOk:"Votre messagerie s'ouvre avec le message prêt à partir. Si rien ne s'ouvre, écrivez-moi à gheffreyobiang@gmail.com.",fBad:"Il manque encore quelques informations, signalées en rouge.",fHint:"Chaque champ rempli dessine un peu plus le monogramme.",
+ fOk:"Votre messagerie s'ouvre avec le message prêt à partir. Si rien ne s'ouvre, écrivez-moi à gheffreyobiang@gmail.com.",fBad:"Il manque encore quelques informations, signalées en rouge.",fSending:"Envoi en cours…",fSent:"Merci, votre message est bien envoyé. Je vous réponds au plus vite.",fErr:"L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-moi à ",fHint:"Chaque champ rempli dessine un peu plus le monogramme.",
  wTitle:"Tous les projets",wSub:"J'interviens sur des dispositifs ludopédagogiques et numériques de toutes formes : jeux sérieux, formations immersives en 3D et plateformes web.",
  flt:[["all","Tous"],["ux","Produit et UX"],["game","Jeux et pédagogie"],["3d","3D et immersif"]],
  back:"Tous les projets",mCat:"Catégorie",mYear:"Année",mRole:"Rôle",mDur:"Durée",mPlace:"Lieu",mTools:"Outils",todo:"À compléter",
@@ -599,7 +601,7 @@ en:{work:"Work",about:"About",contact:"Contact",themeL:"Switch to dark theme",th
  s7:"Contact",phrase:"Have a project in mind? Let's create something meaningful together.",phraseHl:["meaningful"],
  mail:"Email",tel:"Phone",li:"LinkedIn",
  fName:"Your name",fMail:"Your email",fSubj:"Subject",fSubjP:"E.g. Product Designer role",fMsg:"Your message",fMsgH:"20 characters minimum",send:"Send",step:"Step",of:"of",
- fOk:"Your email app opens with the message ready to send. If nothing opens, write to gheffreyobiang@gmail.com.",fBad:"A few details are still missing, marked in red.",fHint:"Each field you fill draws a little more of the monogram.",
+ fOk:"Your email app opens with the message ready to send. If nothing opens, write to gheffreyobiang@gmail.com.",fBad:"A few details are still missing, marked in red.",fSending:"Sending…",fSent:"Thank you, your message has been sent. I will get back to you soon.",fErr:"The message could not be sent. Please try again in a moment, or write to ",fHint:"Each field you fill draws a little more of the monogram.",
  wTitle:"All work",wSub:"I work on game-based learning and digital products of every kind: serious games, immersive 3D training and web platforms.",
  flt:[["all","All"],["ux","Product & UX"],["game","Games & learning"],["3d","3D & immersive"]],
  back:"All work",mCat:"Category",mYear:"Year",mRole:"Role",mDur:"Duration",mPlace:"Location",mTools:"Tools",todo:"To be added",
@@ -915,6 +917,7 @@ function contact(){
      <div><span class="lbl">${l.li}</span><br><a href="https://www.linkedin.com/in/mo%C3%AFse-obiang-mba-462092227/" target="_blank" rel="noopener">Moïse Obiang ↗</a></div>
     </div>
     <form id="cf" novalidate>
+     <input type="checkbox" name="botcheck" id="f-bot" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
      <div class="fh"><div><span class="lbl" id="fcount">${l.step} 0 ${l.of} 4</span><p class="lbl" style="margin-top:4px">${l.fHint}</p></div><div class="fm">${MONO('bg')}${MONO('dr')}</div></div>
      <div class="bar"><i></i></div>
      <div class="fl" data-k="name"><label for="f-name">${l.fName}<span>✓</span></label><input id="f-name" autocomplete="name" required></div>
@@ -1076,6 +1079,8 @@ function vstage(){
   vstStop.push(()=>{live=false;vis=false;io.disconnect();document.removeEventListener('visibilitychange',onVis);v.removeEventListener('pause',onPause);v.pause()});
  });
 }
+/* Web3Forms access key: public by design, it only lets the form send messages to the portfolio's inbox. Empty = email-app fallback. */
+const W3F_KEY='',MAIL='gheffreyobiang@gmail.com';
 function form(f){
  const l=L(),st={name:false,mail:false,subj:false,msg:false};
  const fl=k=>f.querySelector(`.fl[data-k="${k}"]`);
@@ -1091,11 +1096,22 @@ function form(f){
  $('#f-mail').oninput=e=>{st.mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.target.value.trim());upd()};
  $('#f-msg').oninput=e=>{st.msg=e.target.value.trim().length>=20;upd()};
  $('#f-subj').oninput=e=>{st.subj=e.target.value.trim().length>=3;upd()};
- f.onsubmit=e=>{e.preventDefault();const m=$('#fmsg');
-  if(Object.values(st).every(Boolean)){const v=id=>$(id).value.trim();
-   location.href='mailto:gheffreyobiang@gmail.com?subject='+encodeURIComponent(v('#f-subj'))+'&body='+encodeURIComponent(v('#f-msg')+'\n\n'+v('#f-name')+' · '+v('#f-mail'));
-   f.classList.add('done');m.textContent=l.fOk;S.progress=1}
-  else{Object.keys(st).forEach(k=>fl(k).classList.toggle('bad',!st[k]));m.textContent=l.fBad}};
+ f.onsubmit=async e=>{e.preventDefault();const m=$('#fmsg'),btn=f.querySelector('[type=submit]');
+  if(!Object.values(st).every(Boolean)){Object.keys(st).forEach(k=>fl(k).classList.toggle('bad',!st[k]));m.textContent=l.fBad;return}
+  const v=id=>$(id).value.trim();
+  if(!W3F_KEY){/* no form service yet: hand the message to the visitor's email app */
+   location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(v('#f-subj'))+'&body='+encodeURIComponent(v('#f-msg')+'\n\n'+v('#f-name')+' · '+v('#f-mail'));
+   f.classList.add('done');m.textContent=l.fOk;S.progress=1;return}
+  btn.disabled=true;m.textContent=l.fSending;
+  try{
+   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({access_key:W3F_KEY,subject:'Portfolio : '+v('#f-subj'),from_name:v('#f-name')+' (portfolio)',name:v('#f-name'),email:v('#f-mail'),message:v('#f-msg'),botcheck:$('#f-bot').checked})});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   f.classList.add('done');m.textContent=l.fSent;S.progress=1;
+   ['#f-name','#f-mail','#f-subj','#f-msg'].forEach(id=>$(id).value='');
+  }catch(err){
+   btn.disabled=false;m.textContent=l.fErr;const a=document.createElement('a');a.href='mailto:'+MAIL;a.textContent=MAIL;m.append(a,'.');
+  }};
  S.progress=0; upd();
 }
 
