@@ -1197,9 +1197,14 @@ if(window.THREE){try{
   introAt=performance.now()+1400; built=true;
  });
 
- const ms={x:0,y:0};
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;U.uMouse.value.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));U.uMouseOn.value=1;ms.x=U.uMouse.value.x;ms.y=U.uMouse.value.y});
- document.addEventListener('pointerleave',()=>U.uMouseOn.value=0);
+ /* the network reacts to the mouse, and to the finger on phones and tablets */
+ const ms={x:0,y:0};let mOn=0;
+ const aim=(x,y)=>{U.uMouse.value.set(x/innerWidth*2-1,-(y/innerHeight*2-1));ms.x=U.uMouse.value.x;ms.y=U.uMouse.value.y;mOn=1};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='touch')aim(e.clientX,e.clientY)});
+ document.addEventListener('pointerleave',()=>mOn=0);
+ const touch=e=>{const p=e.touches[0];if(p)aim(p.clientX,p.clientY)};
+ addEventListener('touchstart',touch,{passive:true});addEventListener('touchmove',touch,{passive:true});
+ ['touchend','touchcancel'].forEach(ev=>addEventListener(ev,e=>{if(!e.touches.length){mOn=0;ms.x=ms.y=0}},{passive:true}));
  addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();U.uAspect.value=cam.aspect;mob=innerWidth<760});
 
  let morph=U.uMorph.value,alpha=1,gx=0,gy=0,glow=0,last=performance.now(),rx=0,ry=0;
@@ -1221,6 +1226,7 @@ if(window.THREE){try{
   U.uSpread.value=1+Math.min(y/vh,3)*.07;
   const inC=S.route==='contact';
   glow+=((inC?S.progress:0)-glow)*(1-Math.pow(.1,dt)); U.uGlow.value=glow;
+  U.uMouseOn.value+=(mOn-U.uMouseOn.value)*(1-Math.pow(mOn?1e-5:.02,dt));
   const k=S.reduced?0:morph;
   rx+=(ms.y*.08-rx)*.05; ry+=(ms.x*.15-ry)*.05;
   group.rotation.set(rx*k,(t*.03+y*.00012)*k+ry*k,0);
