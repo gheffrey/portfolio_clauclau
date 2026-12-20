@@ -535,7 +535,7 @@ footer{border-top:1px solid var(--line);background:var(--bg);transition:backgrou
 
 <footer>
   <div class="wrap">
-    <div class="frow"><span>© 2026 Moïse OBIANG</span><a href="mailto:gheffreyobiang@gmail.com">gheffreyobiang@gmail.com</a><a href="https://www.linkedin.com/in/mo%C3%AFse-obiang-mba-462092227/" target="_blank" rel="noopener">LinkedIn ↗</a><nav id="f-note" class="fnav" aria-label="Pied de page"></nav></div>
+    <div class="frow"><span>© 2026 Moïse OBIANG</span><a href="mailto:moiise.obiang@gmail.com">moiise.obiang@gmail.com</a><a href="https://www.linkedin.com/in/mo%C3%AFse-obiang-mba-462092227/" target="_blank" rel="noopener">LinkedIn ↗</a><nav id="f-note" class="fnav" aria-label="Pied de page"></nav></div>
   </div>
 </footer>
 
@@ -583,7 +583,7 @@ fr:{work:"Projets",about:"À propos",contact:"Contact",themeL:"Passer en thème 
  s7:"Contact",phrase:"Vous avez un projet en tête ? Créons ensemble quelque chose qui a du sens.",phraseHl:["sens."],
  mail:"E-mail",tel:"Téléphone",li:"LinkedIn",
  fName:"Votre nom",fMail:"Votre e-mail",fSubj:"Objet du message",fSubjP:"Ex. : Proposition de poste de Product Designer",fMsg:"Votre message",fMsgH:"20 caractères minimum",send:"Envoyer",step:"Étape",of:"sur",
- fOk:"Votre messagerie s'ouvre avec le message prêt à partir. Si rien ne s'ouvre, écrivez-moi à gheffreyobiang@gmail.com.",fBad:"Il manque encore quelques informations, signalées en rouge.",fSending:"Envoi en cours…",fSent:"Merci, votre message est bien envoyé. Je vous réponds au plus vite.",fErr:"L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-moi à ",fHint:"Chaque champ rempli dessine un peu plus le monogramme.",
+ fOk:"Votre messagerie s'ouvre avec le message prêt à partir. Si rien ne s'ouvre, écrivez-moi à moiise.obiang@gmail.com.",fBad:"Il manque encore quelques informations, signalées en rouge.",fSending:"Envoi en cours…",fSent:"Merci, votre message est bien envoyé. Je vous réponds au plus vite.",fErr:"L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-moi à ",fHint:"Chaque champ rempli dessine un peu plus le monogramme.",
  wTitle:"Tous les projets",wSub:"J'interviens sur des dispositifs ludopédagogiques et numériques de toutes formes : jeux sérieux, formations immersives en 3D et plateformes web.",
  flt:[["all","Tous"],["ux","Produit et UX"],["game","Jeux et pédagogie"],["3d","3D et immersif"]],
  back:"Tous les projets",mCat:"Catégorie",mYear:"Année",mRole:"Rôle",mDur:"Durée",mPlace:"Lieu",mTools:"Outils",todo:"À compléter",
@@ -610,7 +610,7 @@ en:{work:"Work",about:"About",contact:"Contact",themeL:"Switch to dark theme",th
  s7:"Contact",phrase:"Have a project in mind? Let's create something meaningful together.",phraseHl:["meaningful"],
  mail:"Email",tel:"Phone",li:"LinkedIn",
  fName:"Your name",fMail:"Your email",fSubj:"Subject",fSubjP:"E.g. Product Designer role",fMsg:"Your message",fMsgH:"20 characters minimum",send:"Send",step:"Step",of:"of",
- fOk:"Your email app opens with the message ready to send. If nothing opens, write to gheffreyobiang@gmail.com.",fBad:"A few details are still missing, marked in red.",fSending:"Sending…",fSent:"Thank you, your message has been sent. I will get back to you soon.",fErr:"The message could not be sent. Please try again in a moment, or write to ",fHint:"Each field you fill draws a little more of the monogram.",
+ fOk:"Your email app opens with the message ready to send. If nothing opens, write to moiise.obiang@gmail.com.",fBad:"A few details are still missing, marked in red.",fSending:"Sending…",fSent:"Thank you, your message has been sent. I will get back to you soon.",fErr:"The message could not be sent. Please try again in a moment, or write to ",fHint:"Each field you fill draws a little more of the monogram.",
  wTitle:"All work",wSub:"I work on game-based learning and digital products of every kind: serious games, immersive 3D training and web platforms.",
  flt:[["all","All"],["ux","Product & UX"],["game","Games & learning"],["3d","3D & immersive"]],
  back:"All work",mCat:"Category",mYear:"Year",mRole:"Role",mDur:"Duration",mPlace:"Location",mTools:"Tools",todo:"To be added",
@@ -921,7 +921,7 @@ function contact(){
    <h1 class="phrase" id="phrase" style="margin-top:20px">${l.phrase.split(' ').map((w,i)=>`<span class="${l.phraseHl.includes(w)?'hl':''}" style="--i:${i}">${w}</span>`).join(' ')}</h1>
    <div class="g12">
     <div class="det rv">
-     <div><span class="lbl">${l.mail}</span><br><a href="mailto:gheffreyobiang@gmail.com">gheffreyobiang@gmail.com</a></div>
+     <div><span class="lbl">${l.mail}</span><br><a href="mailto:moiise.obiang@gmail.com">moiise.obiang@gmail.com</a></div>
      <div><span class="lbl">${l.tel}</span><br><a href="tel:+33758078146">+33 7 58 07 81 46</a></div>
      <div><span class="lbl">${l.li}</span><br><a href="https://www.linkedin.com/in/mo%C3%AFse-obiang-mba-462092227/" target="_blank" rel="noopener">Moïse Obiang ↗</a></div>
     </div>
@@ -1089,7 +1089,7 @@ function vstage(){
  });
 }
 /* Web3Forms access key: public by design, it only lets the form send messages to the portfolio's inbox. Empty = email-app fallback. */
-const W3F_KEY='523a68fa-aefe-4e15-a78d-8b6c7ceee78e',MAIL='gheffreyobiang@gmail.com';
+const W3F_KEY='523a68fa-aefe-4e15-a78d-8b6c7ceee78e',MAIL='moiise.obiang@gmail.com';
 function form(f){
  const l=L(),st={name:false,mail:false,subj:false,msg:false};
  const fl=k=>f.querySelector(`.fl[data-k="${k}"]`);
