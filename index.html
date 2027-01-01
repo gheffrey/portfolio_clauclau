@@ -510,7 +510,35 @@ button.wr:hover h3{color:var(--acc)}
 .dlc .tx b{font:500 clamp(18px,1.6vw,22px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.01em}
 .dlc .tx span{font-size:14px;color:var(--mut);line-height:1.45}
 .dlc .go{margin-left:auto;color:var(--acc);white-space:nowrap}
-@media(max-width:760px){.dlc{flex-wrap:wrap}.dlc .go{margin-left:70px}}
+/* download card: fills with the accent colour as it scrolls into view */
+.dlc{--p:0;--on:#fff;position:relative;overflow:hidden;isolation:isolate;padding:28px 32px;border-color:var(--acc);transition:border-color .3s,color .45s var(--e),background-color .55s var(--e)}
+:root[data-theme=dark] .dlc,:root[data-theme=dark] .dlp{--on:#0b0b0c}
+.dlc::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--acc);transform:scaleX(var(--p));transform-origin:left center;transition:opacity .4s}
+.dlc .ic{width:60px;height:60px;overflow:hidden;transition:background-color .45s var(--e),color .45s var(--e)}
+.dlc .ic svg{width:26px;height:26px;transform:translateY(calc((1 - var(--p)) * -30px))}
+.dlc .tx span{transition:color .45s var(--e)}
+.dlc .go{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid var(--acc);transition:background-color .45s var(--e),color .45s var(--e),border-color .45s var(--e)}
+.dlc .go svg{width:16px;height:16px}
+.dlc.on{color:var(--on);background:var(--acc)}
+.dlc.on::before{opacity:0}
+.dlc.on .tx span{color:var(--on);opacity:.86}
+.dlc.on .ic{background:var(--on);color:var(--acc)}
+.dlc.on .ic svg{animation:dlbob 1.8s var(--e) infinite}
+.dlc.on .go{background:var(--on);color:var(--acc);border-color:var(--on)}
+.dlc:hover,.dlc:focus-visible{background:var(--tint)}
+.dlc.on:hover,.dlc.on:focus-visible{background:var(--acc);filter:brightness(1.06)}
+@keyframes dlbob{0%,100%{transform:translateY(0)}45%{transform:translateY(4px)}}
+/* floating reminder while the case study is read */
+.dlp{--on:#fff;position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:28;display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--acc);color:var(--on);text-decoration:none;font:500 14px/1 "Space Grotesk",sans-serif;white-space:nowrap;box-shadow:0 12px 32px rgba(36,75,255,.32);opacity:0;transform:translateY(calc(100% + 32px));pointer-events:none;transition:opacity .45s var(--e),transform .6s var(--e)}
+.dlp.show{opacity:1;transform:none;pointer-events:auto}
+.dlp .ic{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--on);color:var(--acc)}
+.dlp .ic svg{width:18px;height:18px}
+.dlp.show .ic svg{animation:dlbob 1.8s var(--e) 3}
+.dlp em{font-style:normal;opacity:.72;margin-left:4px}
+.dlp:hover,.dlp:focus-visible{filter:brightness(1.08)}
+@media (max-width:640px){.dlc{padding:22px 20px}.dlc span.go{margin-left:0;width:100%;justify-content:center}.dlp{right:auto;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 24px))}.dlp.show{transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.dlc{--p:1!important}}
+@media(max-width:760px){.dlc{flex-wrap:wrap}.dlc .go{margin-left:78px}}
 .mx-tri{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,920px);justify-self:center}
 @media(max-width:760px){.mx-tri{gap:10px}.mx-tri .lbl{font-size:10px}}
 .gal .sc>.fig{flex:0 0 min(86%,640px);aspect-ratio:auto}
@@ -960,7 +988,7 @@ const dspr=()=>{const fr=S.lang==='fr',t=(a,b)=>fr?a:b;
  <div><h4>${t('Formes','Shapes')}</h4><div class="pr-rd"><div><i aria-hidden="true"></i>0 px<br>${t('partout','everywhere')}</div><div><i style="border-radius:2px;width:22px;height:22px;margin:15px" aria-hidden="true"></i>2 px<br>${t('cases','checkboxes')}</div><div><i style="border-radius:50%;background:#7fd4ff;border-color:#7fd4ff" aria-hidden="true"></i>${t('rond','round')}<br>${t('pastilles','swatches')}</div></div></div>
  </div></div></div>`};
 const stk=b=>`<figure class="stk rv"><table><thead><tr><th scope="col">${S.lang==='fr'?'Brique':'Layer'}</th><th scope="col">${S.lang==='fr'?'Outil':'Tool'}</th><th scope="col">${S.lang==='fr'?'Rôle dans PRISM':'Role in PRISM'}</th></tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${tr(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>${b.cap?`<figcaption class="lbl">${tr(b.cap)}</figcaption>`:''}</figure>`;
-const dlb=b=>`<a class="dlc rv" href="${b.href}" download target="_blank" rel="noopener"><span class="ic">${IC.dl}</span><span class="tx"><b>${tr(b.t)}</b><span>${tr(b.d)}</span></span><span class="go lbl">${S.lang==='fr'?'Télécharger':'Download'}</span></a>`;
+const dlb=b=>`<a class="dlc rv" href="${b.href}" download target="_blank" rel="noopener"><span class="ic">${IC.dl}</span><span class="tx"><b>${tr(b.t)}</b><span>${tr(b.d)}</span></span><span class="go lbl">${S.lang==='fr'?'Télécharger le PDF':'Download the PDF'}${IC.dl}</span></a>`;
 const m3=b=>`<div class="mx ${b.items.length>2?'m3g':'mx-duo'} rv">${b.items.map(it=>`<figure class="fig${it.big?' big':''}"><div class="m3d" data-m3d="${it.k}" data-src="${it.src}" tabindex="0" role="img" aria-label="${tr(it.alt)}. ${L().m3}"><img class="m3p" src="${it.poster}" alt="" width="1000" height="1000" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="m3h"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v2.6h-2.6"/></svg>${L().m3}</span></div><figcaption class="lbl">${tr(it.cap)}</figcaption></figure>`).join('')}</div>`;
 const media=b=>b.lay==='m3d'?m3(b):b.lay==='ds'?(b.v==='od'?dsod():b.v==='pr'?dspr():dss()):b.lay==='stk'?stk(b):b.lay==='dl'?dlb(b):b.lay==='vid'?vst(b):b.lay==='flow'?flow(b):b.lay==='gal'?`<div class="gal rv"><div class="sc" tabindex="0">${b.items.map(fig).join('')}</div><div class="gb"><button class="ib" type="button" data-gal="-1" aria-label="${L().prev}">${IC.left}</button><button class="ib" type="button" data-gal="1" aria-label="${L().nxt}">${IC.right}</button></div></div>`:`<div class="mx mx-${b.lay} rv">${b.items.map(fig).join('')}</div>`;
 function lb(z){let d=$('#lb');if(!d){document.body.insertAdjacentHTML('beforeend',`<dialog id="lb" class="lb"><img alt=""><span class="ib lbx" aria-hidden="true">${IC.x||'×'}</span></dialog>`);d=$('#lb');d.addEventListener('close',()=>{if(S.lenis)S.lenis.start();if(lb.from)lb.from.focus({preventScroll:true})})}const i=d.querySelector('img'),src=z.querySelector('img');i.src=z.dataset.zoom;i.alt=src.alt;d.setAttribute('aria-label',src.alt);lb.from=z;d.showModal();if(S.lenis)S.lenis.stop()}
@@ -1181,7 +1209,7 @@ let DLNS=null;
 try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{DLNS=d}).catch(()=>{})}catch(e){}
 /* global clicks */
 document.addEventListener('click',e=>{
- const dl=e.target.closest('a.dlc'); if(dl&&DLNS){e.preventDefault();const u=dl.getAttribute('href');fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bl=>DLNS.save({filename:u.split('/').pop(),data:bl})).catch(()=>{});return}
+ const dl=e.target.closest('a.dlc,a.dlp'); if(dl&&DLNS){e.preventDefault();const u=dl.getAttribute('href');fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bl=>DLNS.save({filename:u.split('/').pop(),data:bl})).catch(()=>{});return}
  const lbd=e.target.closest('#lb'); if(lbd){lbd.close();return}
  const z=e.target.closest('[data-zoom]'); if(z){lb(z);return}
  if(e.target.closest('#menu')){menu(!$('#mnu').classList.contains('on'));return}
@@ -1210,7 +1238,31 @@ function bind(){
  const f=$('#cf'); if(f)form(f);
  vstage();
  m3stage();
+ dlStage();
 }
+/* download card: scroll-linked fill, plus a floating reminder once the card is out of view */
+let DL=null;
+function dlStage(){
+ document.querySelectorAll('.dlp').forEach(x=>x.remove());DL=null;
+ const card=$('.dlc');if(!card)return;
+ const fr=S.lang==='fr',pill=document.createElement('a');
+ pill.className='dlp';pill.href=card.getAttribute('href');pill.setAttribute('download','');pill.target='_blank';pill.rel='noopener';
+ pill.setAttribute('aria-label',fr?'Télécharger la fiche technique (PDF)':'Download the technical sheet (PDF)');
+ pill.innerHTML=`<span class="ic">${IC.dl}</span><span>${fr?'Fiche technique':'Technical sheet'}<em>PDF</em></span>`;
+ document.body.appendChild(pill);
+ DL={card,pill,foot:$('footer')};dlTick();
+}
+let dlRaf=0;
+function dlTick(){
+ dlRaf=0;if(!DL||!DL.card.isConnected)return;
+ const vh=innerHeight,r=DL.card.getBoundingClientRect();
+ const p=RM?1:Math.min(1,Math.max(0,(vh-r.top)/(vh*.45)));
+ DL.card.style.setProperty('--p',p.toFixed(3));DL.card.classList.toggle('on',p>.995);
+ const inView=r.bottom>0&&r.top<vh,ft=DL.foot?DL.foot.getBoundingClientRect().top<vh:false;
+ DL.pill.classList.toggle('show',scrollY>vh*.7&&!inView&&!ft);
+}
+addEventListener('scroll',()=>{if(DL&&!dlRaf)dlRaf=requestAnimationFrame(dlTick)},{passive:true});
+addEventListener('resize',()=>{if(DL&&!dlRaf)dlRaf=requestAnimationFrame(dlTick)},{passive:true});
 /* 3D models (ODON): the viewer module and three.js load only when a model comes near the screen */
 let m3Stop=[],m3Mod=null;
 function m3stage(){
